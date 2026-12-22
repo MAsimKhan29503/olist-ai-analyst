@@ -474,5 +474,361 @@
     1729
    ]
   ]
+ },
+ "Q26": {
+  "columns": [
+   "sellers"
+  ],
+  "rows": [
+   [
+    3095
+   ]
+  ]
+ },
+ "Q27": {
+  "columns": [
+   "revenue_usd"
+  ],
+  "rows": [
+   [
+    1862154.06
+   ]
+  ]
+ },
+ "Q28": {
+  "columns": [
+   "category_name_en",
+   "avg_price_brl"
+  ],
+  "rows": [
+   [
+    "computers",
+    1098.92
+   ],
+   [
+    "small_appliances_home_oven_and_coffee",
+    638.21
+   ],
+   [
+    "home_appliances_2",
+    467.33
+   ],
+   [
+    "agro_industry_and_commerce",
+    342.55
+   ],
+   [
+    "musical_instruments",
+    283.13
+   ]
+  ]
+ },
+ "Q29": {
+  "columns": [
+   "seller_key",
+   "items_sold"
+  ],
+  "rows": [
+   [
+    "6560211a19b47992c3666cc44a7e94c0",
+    1996
+   ],
+   [
+    "4a3ca9315b744ce9f8e9374361493884",
+    1949
+   ],
+   [
+    "1f50f920176fa81dab994f9023523100",
+    1926
+   ],
+   [
+    "cc419e0650a3c5ba77189a1882b7556a",
+    1719
+   ],
+   [
+    "da8622b14eb17ae2831f4ac5b9dab84a",
+    1548
+   ],
+   [
+    "955fee9216a65b617aa5c0531780ce60",
+    1472
+   ],
+   [
+    "1025f0e2d44d7041d6cf58b6550e0bfa",
+    1420
+   ],
+   [
+    "7c67e1448b00f6e969d365cea6b010ab",
+    1355
+   ],
+   [
+    "ea8482cd71df3c1969d7b9473ff13abc",
+    1188
+   ],
+   [
+    "7a67c85e85bb2ce8582c35f2203ad736",
+    1155
+   ]
+  ]
+ },
+ "Q30": {
+  "columns": [
+   "customer_state",
+   "avg_order_value_brl"
+  ],
+  "rows": [
+   [
+    "PB",
+    218.13
+   ],
+   [
+    "AP",
+    199.62
+   ],
+   [
+    "AC",
+    199.14
+   ],
+   [
+    "AL",
+    198.63
+   ],
+   [
+    "RO",
+    187.71
+   ]
+  ]
+ },
+ "Q31": {
+  "columns": [
+   "category_name_en",
+   "late_orders"
+  ],
+  "rows": [
+   [
+    "bed_bath_table",
+    811
+   ],
+   [
+    "health_beauty",
+    775
+   ],
+   [
+    "sports_leisure",
+    584
+   ],
+   [
+    "furniture_decor",
+    535
+   ],
+   [
+    "computers_accessories",
+    503
+   ]
+  ]
+ },
+ "Q32": {
+  "columns": [
+   "customer_city",
+   "revenue_brl"
+  ],
+  "rows": [
+   [
+    "sao paulo",
+    1860391.26
+   ],
+   [
+    "rio de janeiro",
+    954680.44
+   ],
+   [
+    "belo horizonte",
+    345870.34
+   ],
+   [
+    "brasilia",
+    294975.03
+   ],
+   [
+    "curitiba",
+    206034.43
+   ]
+  ]
+ },
+ "Q33": {
+  "columns": [
+   "category_name_en",
+   "avg_weight_g"
+  ],
+  "rows": [
+   [
+    "furniture_mattress_and_upholstery",
+    13190.0
+   ]
+  ]
+ },
+ "Q34": {
+  "columns": [
+   "day_name",
+   "orders"
+  ],
+  "rows": [
+   [
+    "Monday",
+    16196
+   ]
+  ]
+ },
+ "Q35": {
+  "columns": [
+   "customer_state",
+   "pct_late"
+  ],
+  "rows": [
+   [
+    "AL",
+    23.93
+   ]
+  ]
+ },
+ "Q36": {
+  "columns": [
+   "month",
+   "avg_score"
+  ],
+  "rows": [
+   [
+    "2017-01-01",
+    4.06
+   ],
+   [
+    "2017-02-01",
+    4.02
+   ],
+   [
+    "2017-03-01",
+    4.07
+   ],
+   [
+    "2017-04-01",
+    4.05
+   ],
+   [
+    "2017-05-01",
+    4.14
+   ],
+   [
+    "2017-06-01",
+    4.15
+   ],
+   [
+    "2017-07-01",
+    4.18
+   ],
+   [
+    "2017-08-01",
+    4.24
+   ],
+   [
+    "2017-09-01",
+    4.19
+   ],
+   [
+    "2017-10-01",
+    4.12
+   ],
+   [
+    "2017-11-01",
+    3.91
+   ],
+   [
+    "2017-12-01",
+    4.02
+   ]
+  ]
+ },
+ "Q37": {
+  "columns": [
+   "month",
+   "late_orders"
+  ],
+  "rows": [
+   [
+    "2018-01-01",
+    464
+   ],
+   [
+    "2018-02-01",
+    1048
+   ],
+   [
+    "2018-03-01",
+    1496
+   ],
+   [
+    "2018-04-01",
+    361
+   ],
+   [
+    "2018-05-01",
+    556
+   ],
+   [
+    "2018-06-01",
+    83
+   ],
+   [
+    "2018-07-01",
+    276
+   ],
+   [
+    "2018-08-01",
+    660
+   ]
+  ]
+ },
+ "Q38": {
+  "columns": [
+   "quarter",
+   "revenue_brl"
+  ],
+  "rows": [
+   [
+    1,
+    705220.61
+   ],
+   [
+    2,
+    1251931.3
+   ],
+   [
+    3,
+    1643703.89
+   ],
+   [
+    4,
+    2362046.21
+   ]
+  ]
+ },
+ "Q39": {
+  "columns": [
+   "weekend_orders"
+  ],
+  "rows": [
+   [
+    22847
+   ]
+  ]
+ },
+ "Q40": {
+  "columns": [
+   "five_star_orders"
+  ],
+  "rows": [
+   [
+    56704
+   ]
+  ]
  }
 }

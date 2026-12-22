@@ -279,3 +279,180 @@
     SELECT count(*) AS in_progress
     FROM fct_orders
     WHERE order_status IN ('created', 'approved', 'invoiced', 'processing', 'shipped');
+
+- id: Q26
+  category: total
+  split: dev
+  question: "How many sellers are in the data?"
+  sql: |
+    SELECT count(*) AS sellers FROM dim_sellers;
+
+- id: Q27
+  category: total
+  split: test
+  question: "What was the total revenue in 2017, in US dollars?"
+  note: "Use the USD price columns, not BRL. Delivered orders, no freight."
+  sql: |
+    SELECT round(sum(item_price_usd)::numeric, 2) AS revenue_usd
+    FROM fct_order_items
+    WHERE order_status = 'delivered'
+      AND purchase_date >= '2017-01-01' AND purchase_date < '2018-01-01';
+
+- id: Q28
+  category: ranking
+  split: dev
+  question: "Which 5 product categories have the highest average item price?"
+  sql: |
+    SELECT p.category_name_en, round(avg(i.item_price_brl)::numeric, 2) AS avg_price_brl
+    FROM fct_order_items i
+    JOIN dim_products p ON p.product_key = i.product_key
+    WHERE i.order_status = 'delivered'
+    GROUP BY p.category_name_en
+    ORDER BY avg_price_brl DESC, p.category_name_en
+    LIMIT 5;
+
+- id: Q29
+  category: ranking
+  split: test
+  question: "Which 10 sellers sold the most items?"
+  sql: |
+    SELECT seller_key, count(*) AS items_sold
+    FROM fct_order_items
+    WHERE order_status = 'delivered'
+    GROUP BY seller_key
+    ORDER BY items_sold DESC, seller_key
+    LIMIT 10;
+
+- id: Q30
+  category: ranking
+  split: dev
+  question: "Which 5 states have the highest average order value?"
+  sql: |
+    SELECT customer_state, round(avg(items_value_brl)::numeric, 2) AS avg_order_value_brl
+    FROM fct_orders
+    WHERE order_status = 'delivered'
+    GROUP BY customer_state
+    ORDER BY avg_order_value_brl DESC, customer_state
+    LIMIT 5;
+
+- id: Q31
+  category: join
+  split: test
+  question: "Which 5 product categories have the most late deliveries?"
+  note: "Joins orders, items and products. Count each order once per category."
+  sql: |
+    SELECT p.category_name_en, count(DISTINCT o.order_id) AS late_orders
+    FROM fct_orders o
+    JOIN fct_order_items i ON i.order_id = o.order_id
+    JOIN dim_products p ON p.product_key = i.product_key
+    WHERE o.order_status = 'delivered' AND o.is_delivered_late
+    GROUP BY p.category_name_en
+    ORDER BY late_orders DESC, p.category_name_en
+    LIMIT 5;
+
+- id: Q32
+  category: ranking
+  split: test
+  question: "Which 5 cities have the highest revenue?"
+  sql: |
+    SELECT customer_city, round(sum(item_price_brl)::numeric, 2) AS revenue_brl
+    FROM fct_order_items
+    WHERE order_status = 'delivered'
+    GROUP BY customer_city
+    ORDER BY revenue_brl DESC, customer_city
+    LIMIT 5;
+
+- id: Q33
+  category: highest_lowest
+  split: dev
+  question: "Which product category has the highest average product weight?"
+  sql: |
+    SELECT category_name_en, round(avg(weight_g)::numeric, 2) AS avg_weight_g
+    FROM dim_products
+    GROUP BY category_name_en
+    ORDER BY avg_weight_g DESC, category_name_en
+    LIMIT 1;
+
+- id: Q34
+  category: highest_lowest
+  split: test
+  question: "Which day of the week has the most orders?"
+  sql: |
+    SELECT d.day_name, count(*) AS orders
+    FROM fct_orders o
+    JOIN dim_date d ON d.date_day = o.purchase_date
+    GROUP BY d.day_name
+    ORDER BY orders DESC, d.day_name
+    LIMIT 1;
+
+- id: Q35
+  category: highest_lowest
+  split: dev
+  question: "Which state has the highest share of late deliveries?"
+  note: "Share = late delivered orders / all delivered orders in that state."
+  sql: |
+    SELECT customer_state,
+           round(100.0 * count(*) FILTER (WHERE is_delivered_late) / count(*), 2) AS pct_late
+    FROM fct_orders
+    WHERE order_status = 'delivered'
+    GROUP BY customer_state
+    ORDER BY pct_late DESC, customer_state
+    LIMIT 1;
+
+- id: Q36
+  category: trend
+  split: dev
+  question: "What was the average review score per month in 2017?"
+  note: "Orders without a review are ignored."
+  sql: |
+    SELECT date_trunc('month', purchase_date)::date AS month,
+           round(avg(avg_review_score)::numeric, 2) AS avg_score
+    FROM fct_orders
+    WHERE avg_review_score IS NOT NULL
+      AND purchase_date >= '2017-01-01' AND purchase_date < '2018-01-01'
+    GROUP BY 1
+    ORDER BY 1;
+
+- id: Q37
+  category: trend
+  split: test
+  question: "How many orders were delivered late each month from January to August 2018?"
+  sql: |
+    SELECT date_trunc('month', purchase_date)::date AS month, count(*) AS late_orders
+    FROM fct_orders
+    WHERE order_status = 'delivered' AND is_delivered_late
+      AND purchase_date >= '2018-01-01' AND purchase_date < '2018-09-01'
+    GROUP BY 1
+    ORDER BY 1;
+
+- id: Q38
+  category: trend
+  split: test
+  question: "What was the revenue per quarter in 2017?"
+  note: "Uses dim_date for the quarter."
+  sql: |
+    SELECT d.quarter, round(sum(i.item_price_brl)::numeric, 2) AS revenue_brl
+    FROM fct_order_items i
+    JOIN dim_date d ON d.date_day = i.purchase_date
+    WHERE i.order_status = 'delivered' AND d.year = 2017
+    GROUP BY d.quarter
+    ORDER BY d.quarter;
+
+- id: Q39
+  category: filter
+  split: dev
+  question: "How many orders were placed on weekends?"
+  sql: |
+    SELECT count(*) AS weekend_orders
+    FROM fct_orders o
+    JOIN dim_date d ON d.date_day = o.purchase_date
+    WHERE d.is_weekend;
+
+- id: Q40
+  category: filter
+  split: test
+  question: "How many delivered orders got a perfect review score of 5?"
+  sql: |
+    SELECT count(*) AS five_star_orders
+    FROM fct_orders
+    WHERE order_status = 'delivered' AND avg_review_score = 5;
