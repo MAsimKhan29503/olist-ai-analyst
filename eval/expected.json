@@ -202,5 +202,277 @@
     838576.64
    ]
   ]
+ },
+ "Q11": {
+  "columns": [
+   "freight_brl"
+  ],
+  "rows": [
+   [
+    958633.23
+   ]
+  ]
+ },
+ "Q12": {
+  "columns": [
+   "avg_order_value_brl"
+  ],
+  "rows": [
+   [
+    137.04
+   ]
+  ]
+ },
+ "Q13": {
+  "columns": [
+   "products_sold"
+  ],
+  "rows": [
+   [
+    20174
+   ]
+  ]
+ },
+ "Q14": {
+  "columns": [
+   "state",
+   "revenue_brl"
+  ],
+  "rows": [
+   [
+    "SP",
+    8509511.46
+   ],
+   [
+    "PR",
+    1232096.99
+   ],
+   [
+    "MG",
+    977866.31
+   ],
+   [
+    "RJ",
+    820611.59
+   ],
+   [
+    "SC",
+    613591.65
+   ]
+  ]
+ },
+ "Q15": {
+  "columns": [
+   "category_name_en",
+   "items_sold"
+  ],
+  "rows": [
+   [
+    "bed_bath_table",
+    10953
+   ],
+   [
+    "health_beauty",
+    9465
+   ],
+   [
+    "sports_leisure",
+    8431
+   ],
+   [
+    "furniture_decor",
+    8160
+   ],
+   [
+    "computers_accessories",
+    7644
+   ]
+  ]
+ },
+ "Q16": {
+  "columns": [
+   "customer_city",
+   "orders"
+  ],
+  "rows": [
+   [
+    "sao paulo",
+    15543
+   ],
+   [
+    "rio de janeiro",
+    6879
+   ],
+   [
+    "belo horizonte",
+    2772
+   ],
+   [
+    "brasilia",
+    2127
+   ],
+   [
+    "curitiba",
+    1519
+   ],
+   [
+    "campinas",
+    1442
+   ],
+   [
+    "porto alegre",
+    1379
+   ],
+   [
+    "salvador",
+    1243
+   ],
+   [
+    "guarulhos",
+    1188
+   ],
+   [
+    "sao bernardo do campo",
+    938
+   ]
+  ]
+ },
+ "Q17": {
+  "columns": [
+   "month",
+   "orders"
+  ],
+  "rows": [
+   [
+    "2017-11-01",
+    7544
+   ]
+  ]
+ },
+ "Q18": {
+  "columns": [
+   "customer_state",
+   "avg_days"
+  ],
+  "rows": [
+   [
+    "RR",
+    29.34
+   ]
+  ]
+ },
+ "Q19": {
+  "columns": [
+   "month",
+   "revenue_brl"
+  ],
+  "rows": [
+   [
+    "2018-01-01",
+    924645.0
+   ],
+   [
+    "2018-02-01",
+    826437.13
+   ],
+   [
+    "2018-03-01",
+    953356.25
+   ],
+   [
+    "2018-04-01",
+    973534.09
+   ],
+   [
+    "2018-05-01",
+    977544.69
+   ],
+   [
+    "2018-06-01",
+    856077.86
+   ],
+   [
+    "2018-07-01",
+    867953.46
+   ],
+   [
+    "2018-08-01",
+    838576.64
+   ]
+  ]
+ },
+ "Q20": {
+  "columns": [
+   "quarter",
+   "orders"
+  ],
+  "rows": [
+   [
+    1,
+    5262
+   ],
+   [
+    2,
+    9349
+   ],
+   [
+    3,
+    12642
+   ],
+   [
+    4,
+    17848
+   ]
+  ]
+ },
+ "Q21": {
+  "columns": [
+   "canceled_orders"
+  ],
+  "rows": [
+   [
+    625
+   ]
+  ]
+ },
+ "Q22": {
+  "columns": [
+   "late_deliveries"
+  ],
+  "rows": [
+   [
+    1665
+   ]
+  ]
+ },
+ "Q23": {
+  "columns": [
+   "pct_late"
+  ],
+  "rows": [
+   [
+    8.11
+   ]
+  ]
+ },
+ "Q24": {
+  "columns": [
+   "revenue_brl"
+  ],
+  "rows": [
+   [
+    490596.92
+   ]
+  ]
+ },
+ "Q25": {
+  "columns": [
+   "in_progress"
+  ],
+  "rows": [
+   [
+    1729
+   ]
+  ]
  }
 }

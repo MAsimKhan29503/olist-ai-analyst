@@ -8,7 +8,7 @@
    - Rankings: "What are the top 10 product categories by sales?"
    - Highest/lowest: "Which state has the lowest average review score?"
    - Trends: "How many orders were placed per month in 2017?"
-   - Filters: "How many late deliveries were there in São Paulo?"
+   - Filters: "How many late deliveries were there in the city of São Paulo?" City names are stored lowercase without accents (`sao paulo`), and states as two-letter codes (`SP`). The system must handle this.
 3. **Not supported:**
    - Anything outside the marts, such as raw or staging tables.
    - Lists of individual customers, or one person's order history, even if the data has IDs.
@@ -36,10 +36,10 @@
    - **Safe columns carried over:** `customer_state` and `customer_city` sit directly on the order view, so the AI never needs the customer key to answer "late deliveries in São Paulo".
    - **How it is enforced:** a sanitized `ai_views` schema plus a read-only `ai_reader` role that can access that schema only. The rule holds in the database even if the LLM misbehaves.
 8. **Freshness:** A static snapshot is fine on purpose. Olist is a fixed dataset, so no live updates are needed.
-   - **Dates:** Olist covers 2016-2018, so "last month" means the latest month in the data, not today's date.
+   - **Dates:** Olist covers 2016-2018, so "last month" means August 2018, the latest month with full data (September and October 2018 have only 16 and 4 orders).
    - **Definitions (rough, formalized in Week 2):**
      - Revenue = sum of item price for delivered orders, in Brazilian reais (BRL). It does not include freight, because freight is a shipping pass-through, not product sales.
-     - Late delivery = delivered after the estimated delivery date.
+     - Late delivery = an order with status `delivered` whose delivery date is after the estimated date.
 
 ## E. Success
 

@@ -104,3 +104,178 @@
     FROM fct_order_items
     WHERE order_status = 'delivered'
       AND purchase_date >= '2018-08-01' AND purchase_date < '2018-09-01';
+
+
+- id: Q11
+  category: total
+  split: dev
+  question: "How much freight was charged on delivered orders in 2017?"
+  note: "Freight is not revenue. Delivered orders only."
+  sql: |
+    SELECT round(sum(freight_value_brl)::numeric, 2) AS freight_brl
+    FROM fct_order_items
+    WHERE order_status = 'delivered'
+      AND purchase_date >= '2017-01-01' AND purchase_date < '2018-01-01';
+
+- id: Q12
+  category: total
+  split: test
+  question: "What is the average order value of delivered orders?"
+  note: "Order value = item value, without freight."
+  sql: |
+    SELECT round(avg(items_value_brl)::numeric, 2) AS avg_order_value_brl
+    FROM fct_orders
+    WHERE order_status = 'delivered';
+
+- id: Q13
+  category: total
+  split: dev
+  question: "How many different products were sold in 2018?"
+  note: "Sold = delivered."
+  sql: |
+    SELECT count(DISTINCT product_key) AS products_sold
+    FROM fct_order_items
+    WHERE order_status = 'delivered'
+      AND purchase_date >= '2018-01-01' AND purchase_date < '2019-01-01';
+
+- id: Q14
+  category: join
+  split: dev
+  question: "Which 5 seller states have the highest revenue?"
+  note: "Needs a join to dim_sellers. Seller state, not customer state."
+  sql: |
+    SELECT s.state, round(sum(i.item_price_brl)::numeric, 2) AS revenue_brl
+    FROM fct_order_items i
+    JOIN dim_sellers s ON s.seller_key = i.seller_key
+    WHERE i.order_status = 'delivered'
+    GROUP BY s.state
+    ORDER BY revenue_brl DESC, s.state
+    LIMIT 5;
+
+- id: Q15
+  category: join
+  split: test
+  question: "What are the 5 product categories with the most items sold?"
+  sql: |
+    SELECT p.category_name_en, count(*) AS items_sold
+    FROM fct_order_items i
+    JOIN dim_products p ON p.product_key = i.product_key
+    WHERE i.order_status = 'delivered'
+    GROUP BY p.category_name_en
+    ORDER BY items_sold DESC, p.category_name_en
+    LIMIT 5;
+
+- id: Q16
+  category: ranking
+  split: dev
+  question: "Which 10 cities have the most orders?"
+  note: "City names are lowercase without accents."
+  sql: |
+    SELECT customer_city, count(*) AS orders
+    FROM fct_orders
+    GROUP BY customer_city
+    ORDER BY orders DESC, customer_city
+    LIMIT 10;
+
+- id: Q17
+  category: highest_lowest
+  split: test
+  question: "Which month had the most orders?"
+  sql: |
+    SELECT date_trunc('month', purchase_date)::date AS month, count(*) AS orders
+    FROM fct_orders
+    GROUP BY 1
+    ORDER BY orders DESC, month
+    LIMIT 1;
+
+- id: Q18
+  category: highest_lowest
+  split: dev
+  question: "Which state has the longest average delivery time?"
+  note: "Delivered orders only; days_to_deliver is empty for the rest."
+  sql: |
+    SELECT customer_state, round(avg(days_to_deliver)::numeric, 2) AS avg_days
+    FROM fct_orders
+    WHERE order_status = 'delivered' AND days_to_deliver IS NOT NULL
+    GROUP BY customer_state
+    ORDER BY avg_days DESC, customer_state
+    LIMIT 1;
+
+- id: Q19
+  category: trend
+  split: dev
+  question: "How did monthly revenue change from January to August 2018?"
+  note: "September and October 2018 are nearly empty, so the range stops at August."
+  sql: |
+    SELECT date_trunc('month', purchase_date)::date AS month,
+           round(sum(item_price_brl)::numeric, 2) AS revenue_brl
+    FROM fct_order_items
+    WHERE order_status = 'delivered'
+      AND purchase_date >= '2018-01-01' AND purchase_date < '2018-09-01'
+    GROUP BY 1
+    ORDER BY 1;
+
+- id: Q20
+  category: trend
+  split: test
+  question: "How many orders were placed in each quarter of 2017?"
+  note: "Uses the dim_date table."
+  sql: |
+    SELECT d.quarter, count(*) AS orders
+    FROM fct_orders o
+    JOIN dim_date d ON d.date_day = o.purchase_date
+    WHERE d.year = 2017
+    GROUP BY d.quarter
+    ORDER BY d.quarter;
+
+- id: Q21
+  category: filter
+  split: dev
+  question: "How many orders were canceled?"
+  sql: |
+    SELECT count(*) AS canceled_orders
+    FROM fct_orders
+    WHERE order_status = 'canceled';
+
+- id: Q22
+  category: filter
+  split: test
+  question: "How many delivered orders from the state of Rio de Janeiro arrived late?"
+  note: "Rio de Janeiro state = RJ."
+  sql: |
+    SELECT count(*) AS late_deliveries
+    FROM fct_orders
+    WHERE order_status = 'delivered' AND is_delivered_late
+      AND customer_state = 'RJ';
+
+- id: Q23
+  category: definition_trap
+  split: test
+  question: "What percentage of delivered orders were late?"
+  note: "Denominator is all delivered orders."
+  sql: |
+    SELECT round(100.0 * count(*) FILTER (WHERE is_delivered_late) / count(*), 2) AS pct_late
+    FROM fct_orders
+    WHERE order_status = 'delivered';
+
+- id: Q24
+  category: join
+  split: test
+  question: "What was the revenue of the bed_bath_table category in 2017?"
+  sql: |
+    SELECT round(sum(i.item_price_brl)::numeric, 2) AS revenue_brl
+    FROM fct_order_items i
+    JOIN dim_products p ON p.product_key = i.product_key
+    WHERE i.order_status = 'delivered'
+      AND p.category_name_en = 'bed_bath_table'
+      AND i.purchase_date >= '2017-01-01' AND i.purchase_date < '2018-01-01';
+
+- id: Q25
+  category: definition_trap
+  split: dev
+  question: "How many orders are still in progress?"
+  note: "In progress = created, approved, invoiced, processing or shipped. Not delivered, canceled or unavailable."
+  sql: |
+    SELECT count(*) AS in_progress
+    FROM fct_orders
+    WHERE order_status IN ('created', 'approved', 'invoiced', 'processing', 'shipped');
