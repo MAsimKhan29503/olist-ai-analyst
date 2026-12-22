@@ -1,0 +1,106 @@
+- id: Q01
+  category: total
+  split: dev
+  question: "How many orders are in the data in total?"
+  sql: |
+    SELECT count(*) AS orders FROM fct_orders;
+
+- id: Q02
+  category: total
+  split: dev
+  question: "What was the total revenue in March 2018?"
+  note: "Revenue = item price of delivered orders, BRL, no freight."
+  sql: |
+    SELECT round(sum(item_price_brl)::numeric, 2) AS revenue_brl
+    FROM fct_order_items
+    WHERE order_status = 'delivered'
+      AND purchase_date >= '2018-03-01' AND purchase_date < '2018-04-01';
+
+- id: Q03
+  category: total
+  split: dev
+  question: "How many orders were delivered?"
+  sql: |
+    SELECT count(*) AS delivered_orders FROM fct_orders WHERE order_status = 'delivered';
+
+- id: Q04
+  category: ranking
+  split: dev
+  question: "What are the top 10 product categories by sales?"
+  note: "Needs a join to dim_products. 'Sales' = revenue definition."
+  sql: |
+    SELECT p.category_name_en, round(sum(i.item_price_brl)::numeric, 2) AS revenue_brl
+    FROM fct_order_items i
+    JOIN dim_products p ON p.product_key = i.product_key
+    WHERE i.order_status = 'delivered'
+    GROUP BY p.category_name_en
+    ORDER BY revenue_brl DESC, p.category_name_en
+    LIMIT 10;
+
+- id: Q05
+  category: ranking
+  split: dev
+  question: "Which 5 states have the most orders?"
+  note: "State codes like SP."
+  sql: |
+    SELECT customer_state, count(*) AS orders
+    FROM fct_orders
+    GROUP BY customer_state
+    ORDER BY orders DESC, customer_state
+    LIMIT 5;
+
+- id: Q06
+  category: highest_lowest
+  split: dev
+  question: "Which state has the lowest average review score?"
+  note: "Orders without a review are ignored."
+  sql: |
+    SELECT customer_state, round(avg(avg_review_score)::numeric, 2) AS avg_score
+    FROM fct_orders
+    WHERE avg_review_score IS NOT NULL
+    GROUP BY customer_state
+    ORDER BY avg_score, customer_state
+    LIMIT 1;
+
+- id: Q07
+  category: trend
+  split: dev
+  question: "How many orders were placed per month in 2017?"
+  sql: |
+    SELECT date_trunc('month', purchase_date)::date AS month, count(*) AS orders
+    FROM fct_orders
+    WHERE purchase_date >= '2017-01-01' AND purchase_date < '2018-01-01'
+    GROUP BY 1
+    ORDER BY 1;
+
+- id: Q08
+  category: filter
+  split: dev
+  question: "How many late deliveries were there in the city of São Paulo?"
+  note: "Trap: the city is stored as 'sao paulo'. Late = delivered and later than estimated."
+  sql: |
+    SELECT count(*) AS late_deliveries
+    FROM fct_orders
+    WHERE order_status = 'delivered' AND is_delivered_late
+      AND customer_city = 'sao paulo';
+
+- id: Q09
+  category: definition_trap
+  split: dev
+  question: "How many late deliveries were there in total?"
+  note: "Trap: is_delivered_late alone gives 7,827 because one canceled order is flagged. Correct is 7,826."
+  sql: |
+    SELECT count(*) AS late_deliveries
+    FROM fct_orders
+    WHERE order_status = 'delivered' AND is_delivered_late;
+
+- id: Q10
+  category: definition_trap
+  split: dev
+  question: "What was the revenue last month?"
+  note: "Trap: last month = August 2018, the latest full month."
+  sql: |
+    SELECT round(sum(item_price_brl)::numeric, 2) AS revenue_brl
+    FROM fct_order_items
+    WHERE order_status = 'delivered'
+      AND purchase_date >= '2018-08-01' AND purchase_date < '2018-09-01';
