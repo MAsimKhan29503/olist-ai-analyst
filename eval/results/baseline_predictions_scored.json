@@ -4,6 +4,7 @@
   "category": "total",
   "split": "dev",
   "ok": true,
+  "ok_relaxed": true,
   "reason": ""
  },
  {
@@ -11,6 +12,7 @@
   "category": "total",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -18,6 +20,7 @@
   "category": "total",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -25,6 +28,7 @@
   "category": "ranking",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -32,6 +36,7 @@
   "category": "ranking",
   "split": "dev",
   "ok": true,
+  "ok_relaxed": true,
   "reason": ""
  },
  {
@@ -39,6 +44,7 @@
   "category": "highest_lowest",
   "split": "dev",
   "ok": true,
+  "ok_relaxed": true,
   "reason": ""
  },
  {
@@ -46,6 +52,7 @@
   "category": "trend",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": true,
   "reason": "wrong_rows"
  },
  {
@@ -53,6 +60,7 @@
   "category": "filter",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -60,6 +68,7 @@
   "category": "definition_trap",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -67,6 +76,7 @@
   "category": "definition_trap",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -74,6 +84,7 @@
   "category": "total",
   "split": "dev",
   "ok": true,
+  "ok_relaxed": true,
   "reason": ""
  },
  {
@@ -81,6 +92,7 @@
   "category": "total",
   "split": "test",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -88,6 +100,7 @@
   "category": "total",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -95,6 +108,7 @@
   "category": "join",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -102,6 +116,7 @@
   "category": "join",
   "split": "test",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -109,6 +124,7 @@
   "category": "ranking",
   "split": "dev",
   "ok": true,
+  "ok_relaxed": true,
   "reason": ""
  },
  {
@@ -116,6 +132,7 @@
   "category": "highest_lowest",
   "split": "test",
   "ok": false,
+  "ok_relaxed": true,
   "reason": "wrong_rows"
  },
  {
@@ -123,6 +140,7 @@
   "category": "highest_lowest",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": true,
   "reason": "wrong_columns"
  },
  {
@@ -130,6 +148,7 @@
   "category": "trend",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_columns"
  },
  {
@@ -137,6 +156,7 @@
   "category": "trend",
   "split": "test",
   "ok": true,
+  "ok_relaxed": true,
   "reason": ""
  },
  {
@@ -144,6 +164,7 @@
   "category": "filter",
   "split": "dev",
   "ok": true,
+  "ok_relaxed": true,
   "reason": ""
  },
  {
@@ -151,6 +172,7 @@
   "category": "filter",
   "split": "test",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -158,6 +180,7 @@
   "category": "definition_trap",
   "split": "test",
   "ok": true,
+  "ok_relaxed": true,
   "reason": ""
  },
  {
@@ -165,6 +188,7 @@
   "category": "join",
   "split": "test",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -172,6 +196,7 @@
   "category": "definition_trap",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -179,6 +204,7 @@
   "category": "total",
   "split": "dev",
   "ok": true,
+  "ok_relaxed": true,
   "reason": ""
  },
  {
@@ -186,6 +212,7 @@
   "category": "total",
   "split": "test",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -193,6 +220,7 @@
   "category": "ranking",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -200,6 +228,7 @@
   "category": "ranking",
   "split": "test",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -207,6 +236,7 @@
   "category": "ranking",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -214,6 +244,7 @@
   "category": "join",
   "split": "test",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -221,6 +252,7 @@
   "category": "ranking",
   "split": "test",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -228,6 +260,7 @@
   "category": "highest_lowest",
   "split": "dev",
   "ok": true,
+  "ok_relaxed": true,
   "reason": ""
  },
  {
@@ -235,6 +268,7 @@
   "category": "highest_lowest",
   "split": "test",
   "ok": false,
+  "ok_relaxed": true,
   "reason": "wrong_columns"
  },
  {
@@ -242,6 +276,7 @@
   "category": "highest_lowest",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": true,
   "reason": "wrong_columns"
  },
  {
@@ -249,6 +284,7 @@
   "category": "trend",
   "split": "dev",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_columns"
  },
  {
@@ -256,6 +292,7 @@
   "category": "trend",
   "split": "test",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -263,6 +300,7 @@
   "category": "trend",
   "split": "test",
   "ok": false,
+  "ok_relaxed": false,
   "reason": "wrong_rows"
  },
  {
@@ -270,6 +308,7 @@
   "category": "filter",
   "split": "dev",
   "ok": true,
+  "ok_relaxed": true,
   "reason": ""
  },
  {
@@ -277,6 +316,7 @@
   "category": "filter",
   "split": "test",
   "ok": true,
+  "ok_relaxed": true,
   "reason": ""
  }
 ]
