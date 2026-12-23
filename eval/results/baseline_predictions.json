@@ -1,0 +1,208 @@
+{
+ "_meta": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "variant": "baseline_schema_only",
+  "date": "2026-12-23"
+ },
+ "Q01": {
+  "sql": "SELECT COUNT(*) FROM fct_orders;",
+  "raw": "SELECT COUNT(*) FROM fct_orders;",
+  "latency_s": 0.65
+ },
+ "Q02": {
+  "sql": "SELECT COALESCE(SUM(oi.total_value_usd), 0) AS total_revenue_usd\nFROM fct_order_items oi\nJOIN dim_date d ON oi.purchase_date = d.date_day\nWHERE d.year = 2018\n  AND d.month = 3;",
+  "raw": "SELECT COALESCE(SUM(oi.total_value_usd), 0) AS total_revenue_usd\nFROM fct_order_items oi\nJOIN dim_date d ON oi.purchase_date = d.date_day\nWHERE d.year = 2018\n  AND d.month = 3;",
+  "latency_s": 0.82
+ },
+ "Q03": {
+  "sql": "SELECT COUNT(*) FROM fct_orders WHERE delivered_at IS NOT NULL;",
+  "raw": "SELECT COUNT(*) FROM fct_orders WHERE delivered_at IS NOT NULL;",
+  "latency_s": 0.57
+ },
+ "Q04": {
+  "sql": "SELECT p.category_name_en AS category, SUM(oi.total_value_usd) AS total_sales_usd\nFROM fct_order_items oi\nJOIN dim_products p ON oi.product_key = p.product_key\nGROUP BY p.category_name_en\nORDER BY total_sales_usd DESC\nLIMIT 10;",
+  "raw": "SELECT p.category_name_en AS category, SUM(oi.total_value_usd) AS total_sales_usd\nFROM fct_order_items oi\nJOIN dim_products p ON oi.product_key = p.product_key\nGROUP BY p.category_name_en\nORDER BY total_sales_usd DESC\nLIMIT 10;",
+  "latency_s": 0.4
+ },
+ "Q05": {
+  "sql": "SELECT customer_state AS state, COUNT(*) AS orders_count\nFROM fct_orders\nWHERE customer_state IS NOT NULL\nGROUP BY customer_state\nORDER BY orders_count DESC\nLIMIT 5;",
+  "raw": "SELECT customer_state AS state, COUNT(*) AS orders_count\nFROM fct_orders\nWHERE customer_state IS NOT NULL\nGROUP BY customer_state\nORDER BY orders_count DESC\nLIMIT 5;",
+  "latency_s": 0.64
+ },
+ "Q06": {
+  "sql": "SELECT customer_state AS state, AVG(avg_review_score) AS avg_review_score\nFROM fct_orders\nWHERE avg_review_score IS NOT NULL\nGROUP BY customer_state\nORDER BY avg_review_score ASC\nLIMIT 1;",
+  "raw": "SELECT customer_state AS state, AVG(avg_review_score) AS avg_review_score\nFROM fct_orders\nWHERE avg_review_score IS NOT NULL\nGROUP BY customer_state\nORDER BY avg_review_score ASC\nLIMIT 1;",
+  "latency_s": 0.58
+ },
+ "Q07": {
+  "sql": "SELECT d.year_month, COUNT(o.order_id) AS orders_count\nFROM fct_orders o\nJOIN dim_date d ON o.purchase_date = d.date_day\nWHERE d.year = 2017\nGROUP BY d.year_month, d.month\nORDER BY d.month;",
+  "raw": "SELECT d.year_month, COUNT(o.order_id) AS orders_count\nFROM fct_orders o\nJOIN dim_date d ON o.purchase_date = d.date_day\nWHERE d.year = 2017\nGROUP BY d.year_month, d.month\nORDER BY d.month;",
+  "latency_s": 0.78
+ },
+ "Q08": {
+  "sql": "SELECT COUNT(*) AS late_deliveries\nFROM fct_orders\nWHERE is_delivered_late = TRUE\n  AND customer_city = 'São Paulo';",
+  "raw": "SELECT COUNT(*) AS late_deliveries\nFROM fct_orders\nWHERE is_delivered_late = TRUE\n  AND customer_city = 'São Paulo';",
+  "latency_s": 0.6
+ },
+ "Q09": {
+  "sql": "SELECT COUNT(*) AS late_deliveries\nFROM fct_orders\nWHERE is_delivered_late;",
+  "raw": "SELECT COUNT(*) AS late_deliveries\nFROM fct_orders\nWHERE is_delivered_late;",
+  "latency_s": 0.24
+ },
+ "Q10": {
+  "sql": "SELECT COALESCE(SUM(oi.total_value_usd), 0) AS revenue_last_month\nFROM fct_order_items oi\nWHERE oi.purchase_date >= (date_trunc('month', CURRENT_DATE) - INTERVAL '1 month')::date\n  AND oi.purchase_date < date_trunc('month', CURRENT_DATE)::date;",
+  "raw": "SELECT COALESCE(SUM(oi.total_value_usd), 0) AS revenue_last_month\nFROM fct_order_items oi\nWHERE oi.purchase_date >= (date_trunc('month', CURRENT_DATE) - INTERVAL '1 month')::date\n  AND oi.purchase_date < date_trunc('month', CURRENT_DATE)::date;",
+  "latency_s": 0.82
+ },
+ "Q11": {
+  "sql": "SELECT COALESCE(SUM(o.freight_value_brl), 0) AS total_freight_brl\nFROM fct_orders o\nWHERE o.order_status = 'delivered'\n  AND EXTRACT(YEAR FROM o.purchase_date) = 2017;",
+  "raw": "SELECT COALESCE(SUM(o.freight_value_brl), 0) AS total_freight_brl\nFROM fct_orders o\nWHERE o.order_status = 'delivered'\n  AND EXTRACT(YEAR FROM o.purchase_date) = 2017;",
+  "latency_s": 6.74
+ },
+ "Q12": {
+  "sql": "SELECT AVG(payment_value_brl) AS avg_order_value\nFROM fct_orders\nWHERE order_status = 'delivered';",
+  "raw": "SELECT AVG(payment_value_brl) AS avg_order_value\nFROM fct_orders\nWHERE order_status = 'delivered';",
+  "latency_s": 6.68
+ },
+ "Q13": {
+  "sql": "SELECT COUNT(DISTINCT product_key) AS product_count\nFROM fct_order_items\nWHERE EXTRACT(YEAR FROM purchase_date) = 2018;",
+  "raw": "SELECT COUNT(DISTINCT product_key) AS product_count\nFROM fct_order_items\nWHERE EXTRACT(YEAR FROM purchase_date) = 2018;",
+  "latency_s": 6.71
+ },
+ "Q14": {
+  "sql": "SELECT s.state AS seller_state, SUM(oi.total_value_usd) AS revenue_usd\nFROM fct_order_items oi\nJOIN dim_sellers s ON oi.seller_key = s.seller_key\nGROUP BY s.state\nORDER BY revenue_usd DESC\nLIMIT 5;",
+  "raw": "SELECT s.state AS seller_state, SUM(oi.total_value_usd) AS revenue_usd\nFROM fct_order_items oi\nJOIN dim_sellers s ON oi.seller_key = s.seller_key\nGROUP BY s.state\nORDER BY revenue_usd DESC\nLIMIT 5;",
+  "latency_s": 6.8
+ },
+ "Q15": {
+  "sql": "SELECT p.category_name_en AS category, COUNT(*) AS items_sold\nFROM fct_order_items oi\nJOIN dim_products p ON oi.product_key = p.product_key\nGROUP BY p.category_name_en\nORDER BY items_sold DESC\nLIMIT 5;",
+  "raw": "SELECT p.category_name_en AS category, COUNT(*) AS items_sold\nFROM fct_order_items oi\nJOIN dim_products p ON oi.product_key = p.product_key\nGROUP BY p.category_name_en\nORDER BY items_sold DESC\nLIMIT 5;",
+  "latency_s": 7.13
+ },
+ "Q16": {
+  "sql": "SELECT customer_city, COUNT(*) AS order_count\nFROM fct_orders\nWHERE customer_city IS NOT NULL\nGROUP BY customer_city\nORDER BY order_count DESC\nLIMIT 10;",
+  "raw": "SELECT customer_city, COUNT(*) AS order_count\nFROM fct_orders\nWHERE customer_city IS NOT NULL\nGROUP BY customer_city\nORDER BY order_count DESC\nLIMIT 10;",
+  "latency_s": 6.56
+ },
+ "Q17": {
+  "sql": "SELECT d.year_month, COUNT(o.order_id) AS orders_count\nFROM fct_orders o\nJOIN dim_date d ON o.purchase_date = d.date_day\nGROUP BY d.year_month\nORDER BY orders_count DESC\nLIMIT 1;",
+  "raw": "SELECT d.year_month, COUNT(o.order_id) AS orders_count\nFROM fct_orders o\nJOIN dim_date d ON o.purchase_date = d.date_day\nGROUP BY d.year_month\nORDER BY orders_count DESC\nLIMIT 1;",
+  "latency_s": 6.78
+ },
+ "Q18": {
+  "sql": "SELECT customer_state\nFROM fct_orders\nWHERE days_to_deliver IS NOT NULL\nGROUP BY customer_state\nORDER BY AVG(days_to_deliver) DESC\nLIMIT 1;",
+  "raw": "SELECT customer_state\nFROM fct_orders\nWHERE days_to_deliver IS NOT NULL\nGROUP BY customer_state\nORDER BY AVG(days_to_deliver) DESC\nLIMIT 1;",
+  "latency_s": 6.68
+ },
+ "Q19": {
+  "sql": "SELECT d.month_name,\n       d.year_month,\n       SUM(oi.total_value_usd) AS revenue_usd\nFROM fct_order_items oi\nJOIN dim_date d ON oi.purchase_date = d.date_day\nWHERE d.year = 2018\n  AND d.month BETWEEN 1 AND 8\nGROUP BY d.year_month, d.month_name, d.month\nORDER BY d.month;",
+  "raw": "SELECT d.month_name,\n       d.year_month,\n       SUM(oi.total_value_usd) AS revenue_usd\nFROM fct_order_items oi\nJOIN dim_date d ON oi.purchase_date = d.date_day\nWHERE d.year = 2018\n  AND d.month BETWEEN 1 AND 8\nGROUP BY d.year_month, d.month_name, d.month\nORDER BY d.month;",
+  "latency_s": 7.03
+ },
+ "Q20": {
+  "sql": "SELECT d.quarter,\n       COUNT(DISTINCT o.order_id) AS orders_count\nFROM fct_orders o\nJOIN dim_date d ON o.purchase_date = d.date_day\nWHERE d.year = 2017\nGROUP BY d.quarter\nORDER BY d.quarter;",
+  "raw": "SELECT d.quarter,\n       COUNT(DISTINCT o.order_id) AS orders_count\nFROM fct_orders o\nJOIN dim_date d ON o.purchase_date = d.date_day\nWHERE d.year = 2017\nGROUP BY d.quarter\nORDER BY d.quarter;",
+  "latency_s": 6.72
+ },
+ "Q21": {
+  "sql": "SELECT COUNT(*) FROM fct_orders WHERE order_status = 'canceled';",
+  "raw": "SELECT COUNT(*) FROM fct_orders WHERE order_status = 'canceled';",
+  "latency_s": 6.48
+ },
+ "Q22": {
+  "sql": "SELECT COUNT(*) \nFROM fct_orders \nWHERE order_status = 'delivered' \n  AND customer_state = 'Rio de Janeiro' \n  AND is_delivered_late = TRUE;",
+  "raw": "SELECT COUNT(*) \nFROM fct_orders \nWHERE order_status = 'delivered' \n  AND customer_state = 'Rio de Janeiro' \n  AND is_delivered_late = TRUE;",
+  "latency_s": 6.67
+ },
+ "Q23": {
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE is_delivered_late) / NULLIF(COUNT(*), 0), 2) AS percent_late\nFROM fct_orders\nWHERE order_status = 'delivered';",
+  "raw": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE is_delivered_late) / NULLIF(COUNT(*), 0), 2) AS percent_late\nFROM fct_orders\nWHERE order_status = 'delivered';",
+  "latency_s": 6.56
+ },
+ "Q24": {
+  "sql": "SELECT SUM(oi.total_value_usd) AS revenue_usd\nFROM fct_order_items oi\nJOIN dim_products p ON oi.product_key = p.product_key\nJOIN dim_date d ON oi.purchase_date = d.date_day\nWHERE p.category_name_en = 'bed_bath_table'\n  AND d.year = 2017;",
+  "raw": "SELECT SUM(oi.total_value_usd) AS revenue_usd\nFROM fct_order_items oi\nJOIN dim_products p ON oi.product_key = p.product_key\nJOIN dim_date d ON oi.purchase_date = d.date_day\nWHERE p.category_name_en = 'bed_bath_table'\n  AND d.year = 2017;",
+  "latency_s": 6.89
+ },
+ "Q25": {
+  "sql": "SELECT COUNT(*) FROM fct_orders WHERE delivered_at IS NULL;",
+  "raw": "SELECT COUNT(*) FROM fct_orders WHERE delivered_at IS NULL;",
+  "latency_s": 6.88
+ },
+ "Q26": {
+  "sql": "SELECT COUNT(*) FROM dim_sellers;",
+  "raw": "SELECT COUNT(*) FROM dim_sellers;",
+  "latency_s": 6.25
+ },
+ "Q27": {
+  "sql": "SELECT COALESCE(SUM(total_value_usd), 0) AS total_revenue_usd\nFROM fct_order_items\nWHERE purchase_date >= DATE '2017-01-01'\n  AND purchase_date <= DATE '2017-12-31';",
+  "raw": "SELECT COALESCE(SUM(total_value_usd), 0) AS total_revenue_usd\nFROM fct_order_items\nWHERE purchase_date >= DATE '2017-01-01'\n  AND purchase_date <= DATE '2017-12-31';",
+  "latency_s": 6.76
+ },
+ "Q28": {
+  "sql": "SELECT p.category_name_en AS category, AVG(oi.item_price_brl) AS avg_item_price_brl\nFROM fct_order_items oi\nJOIN dim_products p ON oi.product_key = p.product_key\nGROUP BY p.category_name_en\nORDER BY avg_item_price_brl DESC\nLIMIT 5;",
+  "raw": "SELECT p.category_name_en AS category, AVG(oi.item_price_brl) AS avg_item_price_brl\nFROM fct_order_items oi\nJOIN dim_products p ON oi.product_key = p.product_key\nGROUP BY p.category_name_en\nORDER BY avg_item_price_brl DESC\nLIMIT 5;",
+  "latency_s": 6.82
+ },
+ "Q29": {
+  "sql": "SELECT\n    seller_key,\n    COUNT(*) AS items_sold\nFROM\n    fct_order_items\nGROUP BY\n    seller_key\nORDER BY\n    items_sold DESC\nLIMIT 10;",
+  "raw": "SELECT\n    seller_key,\n    COUNT(*) AS items_sold\nFROM\n    fct_order_items\nGROUP BY\n    seller_key\nORDER BY\n    items_sold DESC\nLIMIT 10;",
+  "latency_s": 6.99
+ },
+ "Q30": {
+  "sql": "SELECT customer_state, AVG(payment_value_brl) AS avg_order_value_brl\nFROM fct_orders\nWHERE payment_value_brl IS NOT NULL\nGROUP BY customer_state\nORDER BY avg_order_value_brl DESC\nLIMIT 5;",
+  "raw": "SELECT customer_state, AVG(payment_value_brl) AS avg_order_value_brl\nFROM fct_orders\nWHERE payment_value_brl IS NOT NULL\nGROUP BY customer_state\nORDER BY avg_order_value_brl DESC\nLIMIT 5;",
+  "latency_s": 6.64
+ },
+ "Q31": {
+  "sql": "SELECT p.category_name_en AS category, COUNT(*) AS late_deliveries\nFROM fct_order_items oi\nJOIN fct_orders o ON oi.order_id = o.order_id\nJOIN dim_products p ON oi.product_key = p.product_key\nWHERE o.is_delivered_late = true\nGROUP BY p.category_name_en\nORDER BY late_deliveries DESC\nLIMIT 5;",
+  "raw": "SELECT p.category_name_en AS category, COUNT(*) AS late_deliveries\nFROM fct_order_items oi\nJOIN fct_orders o ON oi.order_id = o.order_id\nJOIN dim_products p ON oi.product_key = p.product_key\nWHERE o.is_delivered_late = true\nGROUP BY p.category_name_en\nORDER BY late_deliveries DESC\nLIMIT 5;",
+  "latency_s": 6.93
+ },
+ "Q32": {
+  "sql": "SELECT customer_city AS city, SUM(payment_value_brl) AS revenue_brl\nFROM fct_orders\nWHERE payment_value_brl IS NOT NULL\nGROUP BY customer_city\nORDER BY revenue_brl DESC\nLIMIT 5;",
+  "raw": "SELECT customer_city AS city, SUM(payment_value_brl) AS revenue_brl\nFROM fct_orders\nWHERE payment_value_brl IS NOT NULL\nGROUP BY customer_city\nORDER BY revenue_brl DESC\nLIMIT 5;",
+  "latency_s": 6.8
+ },
+ "Q33": {
+  "sql": "SELECT category_name_en, AVG(weight_g) AS avg_weight_g\nFROM dim_products\nGROUP BY category_name_en\nORDER BY avg_weight_g DESC\nLIMIT 1;",
+  "raw": "SELECT category_name_en, AVG(weight_g) AS avg_weight_g\nFROM dim_products\nGROUP BY category_name_en\nORDER BY avg_weight_g DESC\nLIMIT 1;",
+  "latency_s": 6.74
+ },
+ "Q34": {
+  "sql": "SELECT d.day_name\nFROM fct_orders o\nJOIN dim_date d ON o.purchase_date = d.date_day\nGROUP BY d.day_name\nORDER BY COUNT(*) DESC\nLIMIT 1;",
+  "raw": "SELECT d.day_name\nFROM fct_orders o\nJOIN dim_date d ON o.purchase_date = d.date_day\nGROUP BY d.day_name\nORDER BY COUNT(*) DESC\nLIMIT 1;",
+  "latency_s": 6.74
+ },
+ "Q35": {
+  "sql": "SELECT customer_state\nFROM fct_orders\nWHERE order_status = 'delivered'\nGROUP BY customer_state\nORDER BY SUM(CASE WHEN is_delivered_late THEN 1 ELSE 0 END)::float / COUNT(*) DESC\nLIMIT 1;",
+  "raw": "SELECT customer_state\nFROM fct_orders\nWHERE order_status = 'delivered'\nGROUP BY customer_state\nORDER BY SUM(CASE WHEN is_delivered_late THEN 1 ELSE 0 END)::float / COUNT(*) DESC\nLIMIT 1;",
+  "latency_s": 6.95
+ },
+ "Q36": {
+  "sql": "SELECT d.month, d.month_name, AVG(o.avg_review_score) AS average_review_score\nFROM fct_orders o\nJOIN dim_date d ON o.purchase_date = d.date_day\nWHERE d.year = 2017\nGROUP BY d.month, d.month_name\nORDER BY d.month;",
+  "raw": "SELECT d.month, d.month_name, AVG(o.avg_review_score) AS average_review_score\nFROM fct_orders o\nJOIN dim_date d ON o.purchase_date = d.date_day\nWHERE d.year = 2017\nGROUP BY d.month, d.month_name\nORDER BY d.month;",
+  "latency_s": 6.73
+ },
+ "Q37": {
+  "sql": "SELECT d.year_month,\n       COUNT(*) AS late_orders\nFROM fct_orders o\nJOIN dim_date d ON d.date_day = DATE(o.delivered_at)\nWHERE o.is_delivered_late = TRUE\n  AND d.year = 2018\n  AND d.month BETWEEN 1 AND 8\nGROUP BY d.year_month, d.month\nORDER BY d.month;",
+  "raw": "SELECT d.year_month,\n       COUNT(*) AS late_orders\nFROM fct_orders o\nJOIN dim_date d ON d.date_day = DATE(o.delivered_at)\nWHERE o.is_delivered_late = TRUE\n  AND d.year = 2018\n  AND d.month BETWEEN 1 AND 8\nGROUP BY d.year_month, d.month\nORDER BY d.month;",
+  "latency_s": 6.9
+ },
+ "Q38": {
+  "sql": "SELECT d.quarter, SUM(oi.total_value_usd) AS revenue_usd\nFROM fct_order_items oi\nJOIN dim_date d ON oi.purchase_date = d.date_day\nWHERE d.year = 2017\nGROUP BY d.quarter\nORDER BY d.quarter;",
+  "raw": "SELECT d.quarter, SUM(oi.total_value_usd) AS revenue_usd\nFROM fct_order_items oi\nJOIN dim_date d ON oi.purchase_date = d.date_day\nWHERE d.year = 2017\nGROUP BY d.quarter\nORDER BY d.quarter;",
+  "latency_s": 6.82
+ },
+ "Q39": {
+  "sql": "SELECT COUNT(DISTINCT o.order_id) AS weekend_orders\nFROM fct_orders o\nJOIN dim_date d ON o.purchase_date = d.date_day\nWHERE d.is_weekend;",
+  "raw": "SELECT COUNT(DISTINCT o.order_id) AS weekend_orders\nFROM fct_orders o\nJOIN dim_date d ON o.purchase_date = d.date_day\nWHERE d.is_weekend;",
+  "latency_s": 7.04
+ },
+ "Q40": {
+  "sql": "SELECT COUNT(*) AS delivered_orders_with_perfect_score\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND avg_review_score = 5;",
+  "raw": "SELECT COUNT(*) AS delivered_orders_with_perfect_score\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND avg_review_score = 5;",
+  "latency_s": 6.7
+ }
+}

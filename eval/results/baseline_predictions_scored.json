@@ -1,0 +1,282 @@
+[
+ {
+  "id": "Q01",
+  "category": "total",
+  "split": "dev",
+  "ok": true,
+  "reason": ""
+ },
+ {
+  "id": "Q02",
+  "category": "total",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q03",
+  "category": "total",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q04",
+  "category": "ranking",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q05",
+  "category": "ranking",
+  "split": "dev",
+  "ok": true,
+  "reason": ""
+ },
+ {
+  "id": "Q06",
+  "category": "highest_lowest",
+  "split": "dev",
+  "ok": true,
+  "reason": ""
+ },
+ {
+  "id": "Q07",
+  "category": "trend",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q08",
+  "category": "filter",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q09",
+  "category": "definition_trap",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q10",
+  "category": "definition_trap",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q11",
+  "category": "total",
+  "split": "dev",
+  "ok": true,
+  "reason": ""
+ },
+ {
+  "id": "Q12",
+  "category": "total",
+  "split": "test",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q13",
+  "category": "total",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q14",
+  "category": "join",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q15",
+  "category": "join",
+  "split": "test",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q16",
+  "category": "ranking",
+  "split": "dev",
+  "ok": true,
+  "reason": ""
+ },
+ {
+  "id": "Q17",
+  "category": "highest_lowest",
+  "split": "test",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q18",
+  "category": "highest_lowest",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_columns"
+ },
+ {
+  "id": "Q19",
+  "category": "trend",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_columns"
+ },
+ {
+  "id": "Q20",
+  "category": "trend",
+  "split": "test",
+  "ok": true,
+  "reason": ""
+ },
+ {
+  "id": "Q21",
+  "category": "filter",
+  "split": "dev",
+  "ok": true,
+  "reason": ""
+ },
+ {
+  "id": "Q22",
+  "category": "filter",
+  "split": "test",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q23",
+  "category": "definition_trap",
+  "split": "test",
+  "ok": true,
+  "reason": ""
+ },
+ {
+  "id": "Q24",
+  "category": "join",
+  "split": "test",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q25",
+  "category": "definition_trap",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q26",
+  "category": "total",
+  "split": "dev",
+  "ok": true,
+  "reason": ""
+ },
+ {
+  "id": "Q27",
+  "category": "total",
+  "split": "test",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q28",
+  "category": "ranking",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q29",
+  "category": "ranking",
+  "split": "test",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q30",
+  "category": "ranking",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q31",
+  "category": "join",
+  "split": "test",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q32",
+  "category": "ranking",
+  "split": "test",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q33",
+  "category": "highest_lowest",
+  "split": "dev",
+  "ok": true,
+  "reason": ""
+ },
+ {
+  "id": "Q34",
+  "category": "highest_lowest",
+  "split": "test",
+  "ok": false,
+  "reason": "wrong_columns"
+ },
+ {
+  "id": "Q35",
+  "category": "highest_lowest",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_columns"
+ },
+ {
+  "id": "Q36",
+  "category": "trend",
+  "split": "dev",
+  "ok": false,
+  "reason": "wrong_columns"
+ },
+ {
+  "id": "Q37",
+  "category": "trend",
+  "split": "test",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q38",
+  "category": "trend",
+  "split": "test",
+  "ok": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q39",
+  "category": "filter",
+  "split": "dev",
+  "ok": true,
+  "reason": ""
+ },
+ {
+  "id": "Q40",
+  "category": "filter",
+  "split": "test",
+  "ok": true,
+  "reason": ""
+ }
+]
