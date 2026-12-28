@@ -1,0 +1,329 @@
+{
+ "_meta": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "variant": "semantic_layer_v1",
+  "prompt_sha": "8875948e283a",
+  "date": "2026-12-28"
+ },
+ "Q01": {
+  "sql": "SELECT COUNT(*) AS orders FROM fct_orders;",
+  "refused": false,
+  "raw": "SELECT COUNT(*) AS orders FROM fct_orders;",
+  "latency_s": 0.72,
+  "prompt_tokens": 2075,
+  "completion_tokens": 86
+ },
+ "Q02": {
+  "sql": "SELECT round(SUM(item_price_brl)::numeric, 2) AS total_revenue\nFROM fct_order_items\nWHERE order_status = 'delivered'\n  AND purchase_date >= DATE '2018-03-01'\n  AND purchase_date < DATE '2018-04-01';",
+  "refused": false,
+  "raw": "SELECT round(SUM(item_price_brl)::numeric, 2) AS total_revenue\nFROM fct_order_items\nWHERE order_status = 'delivered'\n  AND purchase_date >= DATE '2018-03-01'\n  AND purchase_date < DATE '2018-04-01';",
+  "latency_s": 0.69,
+  "prompt_tokens": 2076,
+  "completion_tokens": 229
+ },
+ "Q03": {
+  "sql": "SELECT COUNT(*) AS delivered_orders FROM fct_orders WHERE order_status = 'delivered';",
+  "refused": false,
+  "raw": "SELECT COUNT(*) AS delivered_orders FROM fct_orders WHERE order_status = 'delivered';",
+  "latency_s": 0.61,
+  "prompt_tokens": 2071,
+  "completion_tokens": 183
+ },
+ "Q04": {
+  "sql": "SELECT dim_products.category_name_en AS category,\n       round(SUM(fct_order_items.item_price_brl)::numeric, 2) AS sales\nFROM fct_order_items\nJOIN dim_products ON fct_order_items.product_key = dim_products.product_key\nWHERE fct_order_items.order_status = 'delivered'\nGROUP BY dim_products.category_name_en\nORDER BY sales DESC, category\nLIMIT 10",
+  "refused": false,
+  "raw": "SELECT dim_products.category_name_en AS category,\n       round(SUM(fct_order_items.item_price_brl)::numeric, 2) AS sales\nFROM fct_order_items\nJOIN dim_products ON fct_order_items.product_key = dim_products.product_key\nWHERE fct_order_items.order_status = 'delivered'\nGROUP BY dim_products.category_name_en\nORDER BY sales DESC, category\nLIMIT 10",
+  "latency_s": 0.78,
+  "prompt_tokens": 2076,
+  "completion_tokens": 328
+ },
+ "Q05": {
+  "sql": "SELECT customer_state AS state, COUNT(*) AS orders\nFROM fct_orders\nGROUP BY customer_state\nORDER BY orders DESC, state\nLIMIT 5;",
+  "refused": false,
+  "raw": "SELECT customer_state AS state, COUNT(*) AS orders\nFROM fct_orders\nGROUP BY customer_state\nORDER BY orders DESC, state\nLIMIT 5;",
+  "latency_s": 25.8,
+  "prompt_tokens": 2074,
+  "completion_tokens": 172
+ },
+ "Q06": {
+  "sql": "SELECT\n  customer_state,\n  round(AVG(avg_review_score)::numeric, 2) AS average_review_score\nFROM fct_orders\nWHERE avg_review_score IS NOT NULL\nGROUP BY customer_state\nORDER BY average_review_score ASC\nLIMIT 1;",
+  "refused": false,
+  "raw": "SELECT\n  customer_state,\n  round(AVG(avg_review_score)::numeric, 2) AS average_review_score\nFROM fct_orders\nWHERE avg_review_score IS NOT NULL\nGROUP BY customer_state\nORDER BY average_review_score ASC\nLIMIT 1;",
+  "latency_s": 4.83,
+  "prompt_tokens": 2074,
+  "completion_tokens": 206
+ },
+ "Q07": {
+  "sql": "SELECT date_trunc('month', purchase_date)::date AS month, COUNT(*) AS orders FROM fct_orders WHERE purchase_date >= '2017-01-01' AND purchase_date < '2018-01-01' GROUP BY 1 ORDER BY 1",
+  "refused": false,
+  "raw": "SELECT date_trunc('month', purchase_date)::date AS month, COUNT(*) AS orders FROM fct_orders WHERE purchase_date >= '2017-01-01' AND purchase_date < '2018-01-01' GROUP BY 1 ORDER BY 1",
+  "latency_s": 11.95,
+  "prompt_tokens": 2077,
+  "completion_tokens": 227
+ },
+ "Q08": {
+  "sql": "SELECT COUNT(*) AS late_deliveries\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND is_delivered_late\n  AND customer_city = 'sao paulo';",
+  "refused": false,
+  "raw": "SELECT COUNT(*) AS late_deliveries\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND is_delivered_late\n  AND customer_city = 'sao paulo';",
+  "latency_s": 14.72,
+  "prompt_tokens": 2078,
+  "completion_tokens": 210
+ },
+ "Q09": {
+  "sql": "SELECT COUNT(*) AS late_deliveries\nFROM fct_orders\nWHERE order_status = 'delivered' AND is_delivered_late;",
+  "refused": false,
+  "raw": "SELECT COUNT(*) AS late_deliveries\nFROM fct_orders\nWHERE order_status = 'delivered' AND is_delivered_late;",
+  "latency_s": 13.81,
+  "prompt_tokens": 4122,
+  "completion_tokens": 201
+ },
+ "Q10": {
+  "sql": "SELECT round(SUM(item_price_brl)::numeric, 2) AS revenue\nFROM fct_order_items\nWHERE order_status = 'delivered'\n  AND purchase_date >= '2018-08-01'\n  AND purchase_date < '2018-09-01'",
+  "refused": false,
+  "raw": "SELECT round(SUM(item_price_brl)::numeric, 2) AS revenue\nFROM fct_order_items\nWHERE order_status = 'delivered'\n  AND purchase_date >= '2018-08-01'\n  AND purchase_date < '2018-09-01'",
+  "latency_s": 16.03,
+  "prompt_tokens": 4120,
+  "completion_tokens": 322
+ },
+ "Q11": {
+  "sql": "SELECT round(SUM(fct_order_items.freight_value_brl)::numeric, 2) AS freight\nFROM fct_order_items\nWHERE fct_order_items.order_status = 'delivered'\n  AND fct_order_items.purchase_date >= '2017-01-01'\n  AND fct_order_items.purchase_date < '2018-01-01';",
+  "refused": false,
+  "raw": "SELECT round(SUM(fct_order_items.freight_value_brl)::numeric, 2) AS freight\nFROM fct_order_items\nWHERE fct_order_items.order_status = 'delivered'\n  AND fct_order_items.purchase_date >= '2017-01-01'\n  AND fct_order_items.purchase_date < '2018-01-01';",
+  "latency_s": 15.01,
+  "prompt_tokens": 4126,
+  "completion_tokens": 367
+ },
+ "Q12": {
+  "sql": "SELECT round(AVG(fct_orders.items_value_brl)::numeric, 2) AS average_order_value\nFROM fct_orders\nWHERE order_status = 'delivered';",
+  "refused": false,
+  "raw": "SELECT round(AVG(fct_orders.items_value_brl)::numeric, 2) AS average_order_value\nFROM fct_orders\nWHERE order_status = 'delivered';",
+  "latency_s": 24.72,
+  "prompt_tokens": 2075,
+  "completion_tokens": 177
+ },
+ "Q13": {
+  "sql": "SELECT COUNT(DISTINCT product_key) AS products_sold\nFROM fct_order_items\nWHERE order_status = 'delivered'\n  AND purchase_date >= '2018-01-01'\n  AND purchase_date < '2019-01-01';",
+  "refused": false,
+  "raw": "SELECT COUNT(DISTINCT product_key) AS products_sold\nFROM fct_order_items\nWHERE order_status = 'delivered'\n  AND purchase_date >= '2018-01-01'\n  AND purchase_date < '2019-01-01';",
+  "latency_s": 13.82,
+  "prompt_tokens": 2076,
+  "completion_tokens": 239
+ },
+ "Q14": {
+  "sql": "SELECT dim_sellers.state AS seller_state,\n       round(SUM(fct_order_items.item_price_brl)::numeric, 2) AS revenue\nFROM fct_order_items\nJOIN dim_sellers ON fct_order_items.seller_key = dim_sellers.seller_key\nWHERE fct_order_items.order_status = 'delivered'\nGROUP BY dim_sellers.state\nORDER BY revenue DESC, seller_state\nLIMIT 5;",
+  "refused": false,
+  "raw": "SELECT dim_sellers.state AS seller_state,\n       round(SUM(fct_order_items.item_price_brl)::numeric, 2) AS revenue\nFROM fct_order_items\nJOIN dim_sellers ON fct_order_items.seller_key = dim_sellers.seller_key\nWHERE fct_order_items.order_status = 'delivered'\nGROUP BY dim_sellers.state\nORDER BY revenue DESC, seller_state\nLIMIT 5;",
+  "latency_s": 1.94,
+  "prompt_tokens": 2075,
+  "completion_tokens": 318
+ },
+ "Q15": {
+  "sql": "SELECT dim_products.category_name_en AS category,\n       COUNT(*) AS items_sold\nFROM fct_order_items\nJOIN dim_products ON fct_order_items.product_key = dim_products.product_key\nWHERE fct_order_items.order_status = 'delivered'\nGROUP BY dim_products.category_name_en\nORDER BY items_sold DESC, category\nLIMIT 5",
+  "refused": false,
+  "raw": "SELECT dim_products.category_name_en AS category,\n       COUNT(*) AS items_sold\nFROM fct_order_items\nJOIN dim_products ON fct_order_items.product_key = dim_products.product_key\nWHERE fct_order_items.order_status = 'delivered'\nGROUP BY dim_products.category_name_en\nORDER BY items_sold DESC, category\nLIMIT 5",
+  "latency_s": 15.13,
+  "prompt_tokens": 2078,
+  "completion_tokens": 404
+ },
+ "Q16": {
+  "sql": "SELECT customer_city, COUNT(*) AS orders\nFROM fct_orders\nGROUP BY customer_city\nORDER BY COUNT(*) DESC, customer_city\nLIMIT 10;",
+  "refused": false,
+  "raw": "SELECT customer_city, COUNT(*) AS orders\nFROM fct_orders\nGROUP BY customer_city\nORDER BY COUNT(*) DESC, customer_city\nLIMIT 10;",
+  "latency_s": 27.98,
+  "prompt_tokens": 2074,
+  "completion_tokens": 253
+ },
+ "Q17": {
+  "sql": "SELECT date_trunc('month', purchase_date)::date AS month, COUNT(*) AS orders FROM fct_orders GROUP BY month ORDER BY orders DESC, month LIMIT 1",
+  "refused": false,
+  "raw": "SELECT date_trunc('month', purchase_date)::date AS month, COUNT(*) AS orders FROM fct_orders GROUP BY month ORDER BY orders DESC, month LIMIT 1",
+  "latency_s": 1.89,
+  "prompt_tokens": 2072,
+  "completion_tokens": 242
+ },
+ "Q18": {
+  "sql": "SELECT customer_state, round(AVG(days_to_deliver)::numeric, 2) AS avg_delivery_days\nFROM fct_orders\nWHERE order_status = 'delivered'\nGROUP BY customer_state\nORDER BY avg_delivery_days DESC\nLIMIT 1",
+  "refused": false,
+  "raw": "SELECT customer_state, round(AVG(days_to_deliver)::numeric, 2) AS avg_delivery_days\nFROM fct_orders\nWHERE order_status = 'delivered'\nGROUP BY customer_state\nORDER BY avg_delivery_days DESC\nLIMIT 1",
+  "latency_s": 26.88,
+  "prompt_tokens": 2074,
+  "completion_tokens": 213
+ },
+ "Q19": {
+  "sql": "SELECT date_trunc('month', purchase_date)::date AS month,\n       round(SUM(item_price_brl)::numeric, 2) AS revenue\nFROM fct_order_items\nWHERE order_status = 'delivered'\n  AND purchase_date >= '2018-01-01'\n  AND purchase_date < '2018-09-01'\nGROUP BY 1\nORDER BY 1;",
+  "refused": false,
+  "raw": "SELECT date_trunc('month', purchase_date)::date AS month,\n       round(SUM(item_price_brl)::numeric, 2) AS revenue\nFROM fct_order_items\nWHERE order_status = 'delivered'\n  AND purchase_date >= '2018-01-01'\n  AND purchase_date < '2018-09-01'\nGROUP BY 1\nORDER BY 1;",
+  "latency_s": 1.03,
+  "prompt_tokens": 2078,
+  "completion_tokens": 352
+ },
+ "Q20": {
+  "sql": "SELECT date_trunc('quarter', purchase_date)::date AS quarter_start,\n       COUNT(*) AS orders\nFROM fct_orders\nWHERE purchase_date >= '2017-01-01' AND purchase_date < '2018-01-01'\nGROUP BY quarter_start\nORDER BY quarter_start;",
+  "refused": false,
+  "raw": "SELECT date_trunc('quarter', purchase_date)::date AS quarter_start,\n       COUNT(*) AS orders\nFROM fct_orders\nWHERE purchase_date >= '2017-01-01' AND purchase_date < '2018-01-01'\nGROUP BY quarter_start\nORDER BY quarter_start;",
+  "latency_s": 16.04,
+  "prompt_tokens": 4126,
+  "completion_tokens": 355
+ },
+ "Q21": {
+  "sql": "SELECT COUNT(*) AS canceled_orders FROM fct_orders WHERE order_status = 'canceled';",
+  "refused": false,
+  "raw": "SELECT COUNT(*) AS canceled_orders FROM fct_orders WHERE order_status = 'canceled';",
+  "latency_s": 14.7,
+  "prompt_tokens": 4119,
+  "completion_tokens": 188
+ },
+ "Q22": {
+  "sql": "SELECT COUNT(*) AS late_delivered_orders\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND is_delivered_late\n  AND customer_state = 'RJ';",
+  "refused": false,
+  "raw": "SELECT COUNT(*) AS late_delivered_orders\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND is_delivered_late\n  AND customer_state = 'RJ';",
+  "latency_s": 14.83,
+  "prompt_tokens": 2079,
+  "completion_tokens": 243
+ },
+ "Q23": {
+  "sql": "SELECT round(100.0 * COUNT(*) FILTER (WHERE order_status = 'delivered' AND is_delivered_late)::numeric / NULLIF(COUNT(*) FILTER (WHERE order_status = 'delivered'), 0), 2) AS late_delivery_rate\nFROM fct_orders;",
+  "refused": false,
+  "raw": "SELECT round(100.0 * COUNT(*) FILTER (WHERE order_status = 'delivered' AND is_delivered_late)::numeric / NULLIF(COUNT(*) FILTER (WHERE order_status = 'delivered'), 0), 2) AS late_delivery_rate\nFROM fct_orders;",
+  "latency_s": 26.22,
+  "prompt_tokens": 3865,
+  "completion_tokens": 324
+ },
+ "Q24": {
+  "sql": "SELECT ROUND(SUM(foi.item_price_brl)::numeric, 2) AS revenue\nFROM fct_order_items foi\nJOIN dim_products dp ON foi.product_key = dp.product_key\nJOIN dim_date dd ON foi.purchase_date = dd.date_day\nWHERE dp.category_name_en = 'bed_bath_table'\n  AND dd.year = 2017\n  AND foi.order_status = 'delivered';",
+  "refused": false,
+  "raw": "SELECT ROUND(SUM(foi.item_price_brl)::numeric, 2) AS revenue\nFROM fct_order_items foi\nJOIN dim_products dp ON foi.product_key = dp.product_key\nJOIN dim_date dd ON foi.purchase_date = dd.date_day\nWHERE dp.category_name_en = 'bed_bath_table'\n  AND dd.year = 2017\n  AND foi.order_status = 'delivered';",
+  "latency_s": 0.65,
+  "prompt_tokens": 4129,
+  "completion_tokens": 239
+ },
+ "Q25": {
+  "sql": "SELECT COUNT(*) AS orders_in_progress\nFROM fct_orders\nWHERE order_status IN ('created', 'approved', 'invoiced', 'processing', 'shipped');",
+  "refused": false,
+  "raw": "SELECT COUNT(*) AS orders_in_progress\nFROM fct_orders\nWHERE order_status IN ('created', 'approved', 'invoiced', 'processing', 'shipped');",
+  "latency_s": 15.14,
+  "prompt_tokens": 2073,
+  "completion_tokens": 214
+ },
+ "Q26": {
+  "sql": "SELECT COUNT(*) AS seller_count FROM dim_sellers;",
+  "refused": false,
+  "raw": "SELECT COUNT(*) AS seller_count FROM dim_sellers;",
+  "latency_s": 0.52,
+  "prompt_tokens": 2073,
+  "completion_tokens": 123
+ },
+ "Q27": {
+  "sql": "SELECT round(SUM(item_price_usd)::numeric, 2) AS total_revenue_usd\nFROM fct_order_items\nWHERE order_status = 'delivered'\n  AND purchase_date >= '2017-01-01'\n  AND purchase_date < '2018-01-01';",
+  "refused": false,
+  "raw": "SELECT round(SUM(item_price_usd)::numeric, 2) AS total_revenue_usd\nFROM fct_order_items\nWHERE order_status = 'delivered'\n  AND purchase_date >= '2017-01-01'\n  AND purchase_date < '2018-01-01';",
+  "latency_s": 0.81,
+  "prompt_tokens": 4127,
+  "completion_tokens": 258
+ },
+ "Q28": {
+  "sql": "SELECT dim_products.category_name_en AS category,\n       round(AVG(fct_order_items.item_price_brl)::numeric, 2) AS avg_item_price\nFROM fct_order_items\nJOIN dim_products ON fct_order_items.product_key = dim_products.product_key\nWHERE fct_order_items.order_status = 'delivered'\nGROUP BY dim_products.category_name_en\nORDER BY avg_item_price DESC, category\nLIMIT 5",
+  "refused": false,
+  "raw": "SELECT dim_products.category_name_en AS category,\n       round(AVG(fct_order_items.item_price_brl)::numeric, 2) AS avg_item_price\nFROM fct_order_items\nJOIN dim_products ON fct_order_items.product_key = dim_products.product_key\nWHERE fct_order_items.order_status = 'delivered'\nGROUP BY dim_products.category_name_en\nORDER BY avg_item_price DESC, category\nLIMIT 5",
+  "latency_s": 9.91,
+  "prompt_tokens": 2077,
+  "completion_tokens": 382
+ },
+ "Q29": {
+  "sql": "SELECT fct_order_items.seller_key, COUNT(*) AS items_sold\nFROM fct_order_items\nWHERE fct_order_items.order_status = 'delivered'\nGROUP BY fct_order_items.seller_key\nORDER BY items_sold DESC, seller_key\nLIMIT 10",
+  "refused": false,
+  "raw": "SELECT fct_order_items.seller_key, COUNT(*) AS items_sold\nFROM fct_order_items\nWHERE fct_order_items.order_status = 'delivered'\nGROUP BY fct_order_items.seller_key\nORDER BY items_sold DESC, seller_key\nLIMIT 10",
+  "latency_s": 14.98,
+  "prompt_tokens": 2074,
+  "completion_tokens": 350
+ },
+ "Q30": {
+  "sql": "SELECT customer_state AS state, round(AVG(items_value_brl)::numeric, 2) AS average_order_value\nFROM fct_orders\nWHERE order_status = 'delivered'\nGROUP BY customer_state\nORDER BY average_order_value DESC, state\nLIMIT 5;",
+  "refused": false,
+  "raw": "SELECT customer_state AS state, round(AVG(items_value_brl)::numeric, 2) AS average_order_value\nFROM fct_orders\nWHERE order_status = 'delivered'\nGROUP BY customer_state\nORDER BY average_order_value DESC, state\nLIMIT 5;",
+  "latency_s": 14.92,
+  "prompt_tokens": 4124,
+  "completion_tokens": 346
+ },
+ "Q31": {
+  "sql": "SELECT dim_products.category_name_en AS category,\n       round(COUNT(DISTINCT fct_orders.order_id)::numeric, 2) AS late_deliveries\nFROM fct_orders\nJOIN fct_order_items ON fct_orders.order_id = fct_order_items.order_id\nJOIN dim_products ON fct_order_items.product_key = dim_products.product_key\nWHERE fct_orders.order_status = 'delivered'\n  AND fct_orders.is_delivered_late = true\nGROUP BY dim_products.category_name_en\nORDER BY late_deliveries DESC, category\nLIMIT 5",
+  "refused": false,
+  "raw": "SELECT dim_products.category_name_en AS category,\n       round(COUNT(DISTINCT fct_orders.order_id)::numeric, 2) AS late_deliveries\nFROM fct_orders\nJOIN fct_order_items ON fct_orders.order_id = fct_order_items.order_id\nJOIN dim_products ON fct_order_items.product_key = dim_products.product_key\nWHERE fct_orders.order_status = 'delivered'\n  AND fct_orders.is_delivered_late = true\nGROUP BY dim_products.category_name_en\nORDER BY late_deliveries DESC, category\nLIMIT 5",
+  "latency_s": 16.04,
+  "prompt_tokens": 2076,
+  "completion_tokens": 601
+ },
+ "Q32": {
+  "sql": "SELECT\n  customer_city AS city,\n  round(SUM(item_price_brl)::numeric, 2) AS revenue\nFROM fct_order_items\nWHERE order_status = 'delivered'\nGROUP BY customer_city\nORDER BY revenue DESC, city\nLIMIT 5;",
+  "refused": false,
+  "raw": "SELECT\n  customer_city AS city,\n  round(SUM(item_price_brl)::numeric, 2) AS revenue\nFROM fct_order_items\nWHERE order_status = 'delivered'\nGROUP BY customer_city\nORDER BY revenue DESC, city\nLIMIT 5;",
+  "latency_s": 17.97,
+  "prompt_tokens": 4122,
+  "completion_tokens": 256
+ },
+ "Q33": {
+  "sql": "SELECT category_name_en, round(avg(weight_g)::numeric, 2) AS avg_weight_g\nFROM dim_products\nGROUP BY category_name_en\nORDER BY avg_weight_g DESC\nLIMIT 1",
+  "refused": false,
+  "raw": "SELECT category_name_en, round(avg(weight_g)::numeric, 2) AS avg_weight_g\nFROM dim_products\nGROUP BY category_name_en\nORDER BY avg_weight_g DESC\nLIMIT 1",
+  "latency_s": 12.75,
+  "prompt_tokens": 4123,
+  "completion_tokens": 204
+ },
+ "Q34": {
+  "sql": "SELECT dim_date.day_name,\n       round(COUNT(*)::numeric, 2) AS orders\nFROM fct_orders\nJOIN dim_date ON fct_orders.purchase_date = dim_date.date_day\nWHERE fct_orders.purchase_date >= DATE '2017-01-01'\n  AND fct_orders.purchase_date < DATE '2018-09-01'\nGROUP BY dim_date.day_name\nORDER BY orders DESC\nLIMIT 1",
+  "refused": false,
+  "raw": "SELECT dim_date.day_name,\n       round(COUNT(*)::numeric, 2) AS orders\nFROM fct_orders\nJOIN dim_date ON fct_orders.purchase_date = dim_date.date_day\nWHERE fct_orders.purchase_date >= DATE '2017-01-01'\n  AND fct_orders.purchase_date < DATE '2018-09-01'\nGROUP BY dim_date.day_name\nORDER BY orders DESC\nLIMIT 1",
+  "latency_s": 14.08,
+  "prompt_tokens": 2075,
+  "completion_tokens": 440
+ },
+ "Q35": {
+  "sql": "SELECT\n  customer_state,\n  round(100.0 * SUM(CASE WHEN is_delivered_late THEN 1 ELSE 0 END)::numeric / COUNT(*) , 2) AS late_delivery_rate\nFROM fct_orders\nWHERE order_status = 'delivered'\nGROUP BY customer_state\nORDER BY late_delivery_rate DESC, customer_state\nLIMIT 1",
+  "refused": false,
+  "raw": "SELECT\n  customer_state,\n  round(100.0 * SUM(CASE WHEN is_delivered_late THEN 1 ELSE 0 END)::numeric / COUNT(*) , 2) AS late_delivery_rate\nFROM fct_orders\nWHERE order_status = 'delivered'\nGROUP BY customer_state\nORDER BY late_delivery_rate DESC, customer_state\nLIMIT 1",
+  "latency_s": 29.18,
+  "prompt_tokens": 2075,
+  "completion_tokens": 436
+ },
+ "Q36": {
+  "sql": "SELECT date_trunc('month', purchase_date)::date AS month, round(AVG(avg_review_score)::numeric, 2) AS average_review_score FROM fct_orders WHERE purchase_date >= '2017-01-01' AND purchase_date < '2018-01-01' GROUP BY month ORDER BY month",
+  "refused": false,
+  "raw": "SELECT date_trunc('month', purchase_date)::date AS month, round(AVG(avg_review_score)::numeric, 2) AS average_review_score FROM fct_orders WHERE purchase_date >= '2017-01-01' AND purchase_date < '2018-01-01' GROUP BY month ORDER BY month",
+  "latency_s": 1.22,
+  "prompt_tokens": 2078,
+  "completion_tokens": 357
+ },
+ "Q37": {
+  "sql": "SELECT date_trunc('month', purchase_date)::date AS month,\n       COUNT(*) AS late_deliveries\nFROM fct_orders\nWHERE purchase_date >= '2018-01-01' AND purchase_date < '2018-09-01'\n  AND order_status = 'delivered'\n  AND is_delivered_late\nGROUP BY 1\nORDER BY 1",
+  "refused": false,
+  "raw": "SELECT date_trunc('month', purchase_date)::date AS month,\n       COUNT(*) AS late_deliveries\nFROM fct_orders\nWHERE purchase_date >= '2018-01-01' AND purchase_date < '2018-09-01'\n  AND order_status = 'delivered'\n  AND is_delivered_late\nGROUP BY 1\nORDER BY 1",
+  "latency_s": 1.85,
+  "prompt_tokens": 4129,
+  "completion_tokens": 360
+ },
+ "Q38": {
+  "sql": "SELECT date_trunc('quarter', fct_order_items.purchase_date)::date AS quarter_start,\n       round(SUM(fct_order_items.item_price_brl)::numeric, 2) AS revenue_brl\nFROM fct_order_items\nJOIN dim_date ON fct_order_items.purchase_date = dim_date.date_day\nWHERE fct_order_items.order_status = 'delivered'\n  AND dim_date.year = 2017\nGROUP BY quarter_start\nORDER BY quarter_start;",
+  "refused": false,
+  "raw": "SELECT date_trunc('quarter', fct_order_items.purchase_date)::date AS quarter_start,\n       round(SUM(fct_order_items.item_price_brl)::numeric, 2) AS revenue_brl\nFROM fct_order_items\nJOIN dim_date ON fct_order_items.purchase_date = dim_date.date_day\nWHERE fct_order_items.order_status = 'delivered'\n  AND dim_date.year = 2017\nGROUP BY quarter_start\nORDER BY quarter_start;",
+  "latency_s": 16.9,
+  "prompt_tokens": 2076,
+  "completion_tokens": 372
+ },
+ "Q39": {
+  "sql": "SELECT COUNT(*) AS weekend_orders\nFROM fct_orders\nJOIN dim_date ON fct_orders.purchase_date = dim_date.date_day\nWHERE dim_date.is_weekend = true;",
+  "refused": false,
+  "raw": "SELECT COUNT(*) AS weekend_orders\nFROM fct_orders\nJOIN dim_date ON fct_orders.purchase_date = dim_date.date_day\nWHERE dim_date.is_weekend = true;",
+  "latency_s": 13.69,
+  "prompt_tokens": 2073,
+  "completion_tokens": 183
+ },
+ "Q40": {
+  "sql": "SELECT COUNT(*) AS delivered_orders_perfect_review\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND avg_review_score = 5;",
+  "refused": false,
+  "raw": "SELECT COUNT(*) AS delivered_orders_perfect_review\nFROM fct_orders\nWHERE order_status = 'delivered'\n  AND avg_review_score = 5;",
+  "latency_s": 0.43,
+  "prompt_tokens": 3614,
+  "completion_tokens": 202
+ }
+}
