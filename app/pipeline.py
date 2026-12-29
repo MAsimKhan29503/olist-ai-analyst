@@ -19,7 +19,7 @@ def _refusal_reason(raw):
     return reason or "That question is outside what this assistant can answer."
 
 
-def answer(question, llm, conn):
+def _answer(question, llm, conn):
     messages = [
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": f"Question: {question}"},
@@ -72,3 +72,18 @@ def answer(question, llm, conn):
 
         timing["db_seconds"] += time.time() - start
         return out("ok", sql=guard.sql, columns=data["columns"], rows=data["rows"])
+
+def answer(question, llm, conn, cache=None):
+    if cache is None:
+        result = _answer(question, llm, conn)
+        result["cache_hit"] = False
+        return result
+    key = cache.key(question)
+    hit = cache.get(key)
+    if hit is not None:
+        return {**hit, "cache_hit": True, "llm_seconds": 0.0, "db_seconds": 0.0}
+    result = _answer(question, llm, conn)
+    result["cache_hit"] = False
+    if result["status"] in ("ok", "refused"):
+        cache.put(key, result)
+    return result
