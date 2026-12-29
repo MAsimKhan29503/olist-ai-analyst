@@ -75,4 +75,4 @@ def check(sql):
     if not within:
         tree = tree.limit(MAX_ROWS)
 
-    return GuardResult(ok=True, sql=tree.sql(dialect="postgres"))
+    return GuardResult(ok=True, sql=tree.sql(dialect="postgres", pretty=True))

@@ -1,0 +1,322 @@
+[
+ {
+  "id": "Q01",
+  "category": "total",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q02",
+  "category": "total",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q03",
+  "category": "total",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q04",
+  "category": "ranking",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q05",
+  "category": "ranking",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q06",
+  "category": "highest_lowest",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q07",
+  "category": "trend",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q08",
+  "category": "filter",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q09",
+  "category": "definition_trap",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q10",
+  "category": "definition_trap",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q11",
+  "category": "total",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q12",
+  "category": "total",
+  "split": "test",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q13",
+  "category": "total",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q14",
+  "category": "join",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q15",
+  "category": "join",
+  "split": "test",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q16",
+  "category": "ranking",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q17",
+  "category": "highest_lowest",
+  "split": "test",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q18",
+  "category": "highest_lowest",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q19",
+  "category": "trend",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q20",
+  "category": "trend",
+  "split": "test",
+  "ok": false,
+  "ok_relaxed": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q21",
+  "category": "filter",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q22",
+  "category": "filter",
+  "split": "test",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q23",
+  "category": "definition_trap",
+  "split": "test",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q24",
+  "category": "join",
+  "split": "test",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q25",
+  "category": "definition_trap",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q26",
+  "category": "total",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q27",
+  "category": "total",
+  "split": "test",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q28",
+  "category": "ranking",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q29",
+  "category": "ranking",
+  "split": "test",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q30",
+  "category": "ranking",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q31",
+  "category": "join",
+  "split": "test",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q32",
+  "category": "ranking",
+  "split": "test",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q33",
+  "category": "highest_lowest",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q34",
+  "category": "highest_lowest",
+  "split": "test",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q35",
+  "category": "highest_lowest",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q36",
+  "category": "trend",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q37",
+  "category": "trend",
+  "split": "test",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q38",
+  "category": "trend",
+  "split": "test",
+  "ok": false,
+  "ok_relaxed": false,
+  "reason": "wrong_rows"
+ },
+ {
+  "id": "Q39",
+  "category": "filter",
+  "split": "dev",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ },
+ {
+  "id": "Q40",
+  "category": "filter",
+  "split": "test",
+  "ok": true,
+  "ok_relaxed": true,
+  "reason": ""
+ }
+]

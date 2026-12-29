@@ -1,0 +1,409 @@
+{
+ "_meta": {
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "variant": "semantic_v1_full_pipeline",
+  "prompt_sha": "8875948e283a",
+  "date": "2026-12-29"
+ },
+ "Q01": {
+  "sql": "SELECT\n  COUNT(*) AS orders\nFROM fct_orders\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 0.67,
+  "db_seconds": 0.45,
+  "rows_returned": 1
+ },
+ "Q02": {
+  "sql": "SELECT\n  ROUND(CAST(SUM(item_price_brl) AS DECIMAL), 2) AS total_revenue\nFROM fct_order_items\nWHERE\n  order_status = 'delivered'\n  AND purchase_date >= '2018-03-01'\n  AND purchase_date < '2018-04-01'\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 0.52,
+  "db_seconds": 0.2,
+  "rows_returned": 1
+ },
+ "Q03": {
+  "sql": "SELECT\n  COUNT(*) AS delivered_orders\nFROM fct_orders\nWHERE\n  order_status = 'delivered'\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 0.37,
+  "db_seconds": 0.08,
+  "rows_returned": 1
+ },
+ "Q04": {
+  "sql": "SELECT\n  dim_products.category_name_en AS category,\n  ROUND(CAST(SUM(fct_order_items.item_price_brl) AS DECIMAL), 2) AS sales\nFROM fct_order_items\nJOIN dim_products\n  ON fct_order_items.product_key = dim_products.product_key\nWHERE\n  fct_order_items.order_status = 'delivered'\nGROUP BY\n  dim_products.category_name_en\nORDER BY\n  sales DESC,\n  category\nLIMIT 10",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 5.31,
+  "db_seconds": 0.22,
+  "rows_returned": 10
+ },
+ "Q05": {
+  "sql": "SELECT\n  customer_state,\n  COUNT(*) AS orders\nFROM fct_orders\nGROUP BY\n  customer_state\nORDER BY\n  orders DESC,\n  customer_state\nLIMIT 5",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 7.44,
+  "db_seconds": 0.2,
+  "rows_returned": 5
+ },
+ "Q06": {
+  "sql": "SELECT\n  customer_state,\n  ROUND(CAST(AVG(avg_review_score) AS DECIMAL), 2) AS avg_review_score\nFROM fct_orders\nWHERE\n  avg_review_score IS NOT NULL\nGROUP BY\n  customer_state\nORDER BY\n  avg_review_score ASC\nLIMIT 1",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 21.14,
+  "db_seconds": 0.23,
+  "rows_returned": 1
+ },
+ "Q07": {
+  "sql": "SELECT\n  CAST(DATE_TRUNC('MONTH', purchase_date) AS DATE) AS month,\n  COUNT(*) AS orders\nFROM fct_orders\nWHERE\n  purchase_date >= '2017-01-01' AND purchase_date < '2018-01-01'\nGROUP BY\n  1\nORDER BY\n  1\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 13.87,
+  "db_seconds": 0.11,
+  "rows_returned": 12
+ },
+ "Q08": {
+  "sql": "SELECT\n  COUNT(*) AS late_deliveries\nFROM fct_orders\nWHERE\n  order_status = 'delivered' AND is_delivered_late AND customer_city = 'sao paulo'\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 10.91,
+  "db_seconds": 0.07,
+  "rows_returned": 1
+ },
+ "Q09": {
+  "sql": "SELECT\n  COUNT(*) AS late_deliveries\nFROM fct_orders\nWHERE\n  order_status = 'delivered' AND is_delivered_late\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 11.16,
+  "db_seconds": 0.06,
+  "rows_returned": 1
+ },
+ "Q10": {
+  "sql": "SELECT\n  ROUND(CAST(SUM(item_price_brl) AS DECIMAL), 2) AS revenue\nFROM fct_order_items\nWHERE\n  order_status = 'delivered'\n  AND purchase_date >= '2018-08-01'\n  AND purchase_date < '2018-09-01'\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 20.02,
+  "db_seconds": 0.07,
+  "rows_returned": 1
+ },
+ "Q11": {
+  "sql": "SELECT\n  ROUND(CAST(SUM(oi.freight_value_brl) AS DECIMAL), 2) AS freight_charged_brl\nFROM fct_order_items AS oi\nWHERE\n  oi.order_status = 'delivered'\n  AND oi.purchase_date >= CAST('2017-01-01' AS DATE)\n  AND oi.purchase_date < CAST('2018-01-01' AS DATE)\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 9.04,
+  "db_seconds": 0.09,
+  "rows_returned": 1
+ },
+ "Q12": {
+  "sql": "SELECT\n  ROUND(CAST(AVG(items_value_brl) AS DECIMAL), 2) AS average_order_value\nFROM fct_orders\nWHERE\n  order_status = 'delivered'\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 15.86,
+  "db_seconds": 0.13,
+  "rows_returned": 1
+ },
+ "Q13": {
+  "sql": "SELECT\n  COUNT(DISTINCT fct_order_items.product_key) AS products_sold\nFROM fct_order_items\nJOIN dim_date\n  ON fct_order_items.purchase_date = dim_date.date_day\nWHERE\n  fct_order_items.order_status = 'delivered' AND dim_date.year = 2018\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 13.87,
+  "db_seconds": 0.23,
+  "rows_returned": 1
+ },
+ "Q14": {
+  "sql": "SELECT\n  dim_sellers.state AS seller_state,\n  ROUND(SUM(fct_order_items.item_price_brl), 2) AS revenue\nFROM fct_order_items\nJOIN dim_sellers\n  ON fct_order_items.seller_key = dim_sellers.seller_key\nWHERE\n  fct_order_items.order_status = 'delivered'\nGROUP BY\n  dim_sellers.state\nORDER BY\n  revenue DESC,\n  seller_state\nLIMIT 5",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 17.96,
+  "db_seconds": 0.17,
+  "rows_returned": 5
+ },
+ "Q15": {
+  "sql": "SELECT\n  dim_products.category_name_en AS category,\n  COUNT(*) AS items_sold\nFROM fct_order_items\nJOIN dim_products\n  USING (product_key)\nWHERE\n  fct_order_items.order_status = 'delivered'\nGROUP BY\n  dim_products.category_name_en\nORDER BY\n  items_sold DESC,\n  category ASC\nLIMIT 5",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 10.22,
+  "db_seconds": 0.12,
+  "rows_returned": 5
+ },
+ "Q16": {
+  "sql": "SELECT\n  customer_city,\n  COUNT(*) AS orders\nFROM fct_orders\nGROUP BY\n  customer_city\nORDER BY\n  orders DESC,\n  customer_city\nLIMIT 10",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 21.75,
+  "db_seconds": 0.07,
+  "rows_returned": 10
+ },
+ "Q17": {
+  "sql": "SELECT\n  CAST(DATE_TRUNC('MONTH', purchase_date) AS DATE) AS month,\n  COUNT(*) AS orders\nFROM fct_orders\nGROUP BY\n  month\nORDER BY\n  orders DESC,\n  month\nLIMIT 1",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 8.7,
+  "db_seconds": 0.08,
+  "rows_returned": 1
+ },
+ "Q18": {
+  "sql": "SELECT\n  customer_state,\n  ROUND(CAST(AVG(days_to_deliver) AS DECIMAL), 2) AS avg_delivery_days\nFROM fct_orders\nWHERE\n  order_status = 'delivered'\nGROUP BY\n  customer_state\nORDER BY\n  avg_delivery_days DESC\nLIMIT 1",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 14.53,
+  "db_seconds": 0.16,
+  "rows_returned": 1
+ },
+ "Q19": {
+  "sql": "SELECT\n  CAST(DATE_TRUNC('MONTH', purchase_date) AS DATE) AS month,\n  ROUND(CAST(SUM(item_price_brl) AS DECIMAL), 2) AS revenue\nFROM fct_order_items\nWHERE\n  order_status = 'delivered'\n  AND purchase_date >= '2018-01-01'\n  AND purchase_date < '2018-09-01'\nGROUP BY\n  month\nORDER BY\n  month\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 1.05,
+  "db_seconds": 0.12,
+  "rows_returned": 8
+ },
+ "Q20": {
+  "sql": "SELECT\n  CAST(DATE_TRUNC('QUARTER', purchase_date) AS DATE) AS quarter_start,\n  COUNT(*) AS orders\nFROM fct_orders\nWHERE\n  purchase_date >= '2017-01-01' AND purchase_date < '2018-01-01'\nGROUP BY\n  quarter_start\nORDER BY\n  quarter_start\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 12.73,
+  "db_seconds": 0.09,
+  "rows_returned": 4
+ },
+ "Q21": {
+  "sql": "SELECT\n  COUNT(*) AS canceled_orders\nFROM fct_orders\nWHERE\n  order_status = 'canceled'\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 14.51,
+  "db_seconds": 0.05,
+  "rows_returned": 1
+ },
+ "Q22": {
+  "sql": "SELECT\n  COUNT(*) AS late_delivered_orders\nFROM fct_orders\nWHERE\n  order_status = 'delivered' AND is_delivered_late AND customer_state = 'RJ'\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 17.64,
+  "db_seconds": 0.11,
+  "rows_returned": 1
+ },
+ "Q23": {
+  "sql": "SELECT\n  ROUND(\n    CAST(100.0 * COUNT(*) FILTER(WHERE\n      order_status = 'delivered' AND is_delivered_late) / CAST(NULLIF(COUNT(*) FILTER(WHERE\n      order_status = 'delivered'), 0) AS DECIMAL) AS DECIMAL),\n    2\n  ) AS late_delivery_rate\nFROM fct_orders\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 11.13,
+  "db_seconds": 0.08,
+  "rows_returned": 1
+ },
+ "Q24": {
+  "sql": "SELECT\n  ROUND(CAST(SUM(fct_order_items.item_price_brl) AS DECIMAL), 2) AS revenue\nFROM fct_order_items\nJOIN dim_products\n  USING (product_key)\nWHERE\n  fct_order_items.order_status = 'delivered'\n  AND dim_products.category_name_en = 'bed_bath_table'\n  AND fct_order_items.purchase_date >= '2017-01-01'\n  AND fct_order_items.purchase_date < '2018-01-01'\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 15.13,
+  "db_seconds": 0.05,
+  "rows_returned": 1
+ },
+ "Q25": {
+  "sql": "SELECT\n  COUNT(*) AS orders_in_progress\nFROM fct_orders\nWHERE\n  order_status IN ('created', 'approved', 'invoiced', 'processing', 'shipped')\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 14.55,
+  "db_seconds": 0.06,
+  "rows_returned": 1
+ },
+ "Q26": {
+  "sql": "SELECT\n  COUNT(*) AS seller_count\nFROM dim_sellers\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 6.46,
+  "db_seconds": 0.02,
+  "rows_returned": 1
+ },
+ "Q27": {
+  "sql": "SELECT\n  ROUND(CAST(SUM(item_price_usd) AS DECIMAL), 2) AS total_revenue_usd\nFROM fct_order_items\nWHERE\n  order_status = 'delivered'\n  AND purchase_date >= '2017-01-01'\n  AND purchase_date < '2018-01-01'\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 13.92,
+  "db_seconds": 0.11,
+  "rows_returned": 1
+ },
+ "Q28": {
+  "sql": "SELECT\n  dim_products.category_name_en AS category,\n  ROUND(CAST(AVG(fct_order_items.item_price_brl) AS DECIMAL), 2) AS avg_item_price\nFROM fct_order_items\nJOIN dim_products\n  ON fct_order_items.product_key = dim_products.product_key\nWHERE\n  fct_order_items.order_status = 'delivered'\nGROUP BY\n  dim_products.category_name_en\nORDER BY\n  avg_item_price DESC,\n  category\nLIMIT 5",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 15.25,
+  "db_seconds": 0.12,
+  "rows_returned": 5
+ },
+ "Q29": {
+  "sql": "SELECT\n  fct_order_items.seller_key,\n  COUNT(*) AS items_sold\nFROM fct_order_items\nWHERE\n  fct_order_items.order_status = 'delivered'\nGROUP BY\n  fct_order_items.seller_key\nORDER BY\n  items_sold DESC,\n  fct_order_items.seller_key\nLIMIT 10",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 25.95,
+  "db_seconds": 0.08,
+  "rows_returned": 10
+ },
+ "Q30": {
+  "sql": "SELECT\n  customer_state AS state,\n  ROUND(CAST(AVG(items_value_brl) AS DECIMAL), 2) AS average_order_value\nFROM fct_orders\nWHERE\n  order_status = 'delivered'\nGROUP BY\n  customer_state\nORDER BY\n  average_order_value DESC,\n  state\nLIMIT 5",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 14.93,
+  "db_seconds": 0.11,
+  "rows_returned": 5
+ },
+ "Q31": {
+  "sql": "SELECT\n  dim_products.category_name_en AS category_name_en,\n  ROUND(CAST(COUNT(DISTINCT fct_orders.order_id) AS DECIMAL), 2) AS late_deliveries\nFROM fct_orders\nJOIN fct_order_items\n  ON fct_orders.order_id = fct_order_items.order_id\nJOIN dim_products\n  ON fct_order_items.product_key = dim_products.product_key\nWHERE\n  fct_orders.order_status = 'delivered' AND fct_orders.is_delivered_late = TRUE\nGROUP BY\n  dim_products.category_name_en\nORDER BY\n  late_deliveries DESC,\n  category_name_en\nLIMIT 5",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 3.23,
+  "db_seconds": 0.23,
+  "rows_returned": 5
+ },
+ "Q32": {
+  "sql": "SELECT\n  customer_city AS city,\n  ROUND(CAST(SUM(item_price_brl) AS DECIMAL), 2) AS revenue\nFROM fct_order_items\nWHERE\n  order_status = 'delivered'\nGROUP BY\n  customer_city\nORDER BY\n  revenue DESC,\n  city\nLIMIT 5",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 28.81,
+  "db_seconds": 0.12,
+  "rows_returned": 5
+ },
+ "Q33": {
+  "sql": "SELECT\n  category_name_en,\n  ROUND(CAST(AVG(weight_g) AS DECIMAL), 2) AS avg_weight_g\nFROM dim_products\nGROUP BY\n  category_name_en\nORDER BY\n  avg_weight_g DESC\nLIMIT 1",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 1.49,
+  "db_seconds": 0.03,
+  "rows_returned": 1
+ },
+ "Q34": {
+  "sql": "SELECT\n  dim_date.day_name AS day_of_week,\n  COUNT(*) AS orders\nFROM fct_orders\nJOIN dim_date\n  ON fct_orders.purchase_date = dim_date.date_day\nGROUP BY\n  dim_date.day_name\nORDER BY\n  orders DESC,\n  day_of_week\nLIMIT 1",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 32.19,
+  "db_seconds": 0.1,
+  "rows_returned": 1
+ },
+ "Q35": {
+  "sql": "SELECT\n  customer_state AS state,\n  ROUND(\n    CAST(100.0 * CAST(SUM(CASE WHEN is_delivered_late THEN 1 ELSE 0 END) AS DECIMAL) / COUNT(*) AS DECIMAL),\n    2\n  ) AS late_delivery_share\nFROM fct_orders\nWHERE\n  order_status = 'delivered'\nGROUP BY\n  customer_state\nORDER BY\n  late_delivery_share DESC,\n  state\nLIMIT 1",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 8.87,
+  "db_seconds": 0.09,
+  "rows_returned": 1
+ },
+ "Q36": {
+  "sql": "SELECT\n  CAST(DATE_TRUNC('MONTH', purchase_date) AS DATE) AS month,\n  ROUND(CAST(AVG(avg_review_score) AS DECIMAL), 2) AS average_review_score\nFROM fct_orders\nWHERE\n  purchase_date >= '2017-01-01' AND purchase_date < '2018-01-01'\nGROUP BY\n  month\nORDER BY\n  month\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 5.79,
+  "db_seconds": 0.09,
+  "rows_returned": 12
+ },
+ "Q37": {
+  "sql": "SELECT\n  CAST(DATE_TRUNC('MONTH', purchase_date) AS DATE) AS month,\n  COUNT(*) AS late_deliveries\nFROM fct_orders\nWHERE\n  order_status = 'delivered'\n  AND is_delivered_late\n  AND purchase_date >= '2018-01-01'\n  AND purchase_date < '2018-09-01'\nGROUP BY\n  month\nORDER BY\n  month\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 0.53,
+  "db_seconds": 0.07,
+  "rows_returned": 8
+ },
+ "Q38": {
+  "sql": "SELECT\n  CAST(DATE_TRUNC('QUARTER', oi.purchase_date) AS DATE) AS quarter,\n  ROUND(CAST(SUM(oi.item_price_brl) AS DECIMAL), 2) AS revenue\nFROM fct_order_items AS oi\nWHERE\n  oi.order_status = 'delivered'\n  AND oi.purchase_date >= '2017-01-01'\n  AND oi.purchase_date < '2018-01-01'\nGROUP BY\n  CAST(DATE_TRUNC('QUARTER', oi.purchase_date) AS DATE)\nORDER BY\n  quarter\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": true,
+  "llm_seconds": 40.79,
+  "db_seconds": 0.09,
+  "rows_returned": 4
+ },
+ "Q39": {
+  "sql": "SELECT\n  COUNT(*) AS weekend_orders\nFROM fct_orders\nJOIN dim_date\n  ON fct_orders.purchase_date = dim_date.date_day\nWHERE\n  dim_date.is_weekend = TRUE\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 0.63,
+  "db_seconds": 0.06,
+  "rows_returned": 1
+ },
+ "Q40": {
+  "sql": "SELECT\n  COUNT(*) AS delivered_orders_with_perfect_score\nFROM fct_orders\nWHERE\n  order_status = 'delivered' AND avg_review_score = 5\nLIMIT 100",
+  "status": "ok",
+  "message": "",
+  "attempted_sql": null,
+  "repaired": false,
+  "llm_seconds": 3.59,
+  "db_seconds": 0.07,
+  "rows_returned": 1
+ }
+}
