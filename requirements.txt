@@ -3,3 +3,5 @@ pyyaml
 groq
 sqlglot
 pytest
+pandas
+scikit-learn
