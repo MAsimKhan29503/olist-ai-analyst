@@ -108,6 +108,19 @@ def run_checks(train, valid, test, features=FEATURES):
     return {"problems": problems, "drift": drift}
 
 
+def run_checks_window(train, holdout, reference=None, features=FEATURES):
+    problems = [f"forbidden feature in use: {f}" for f in forbidden_features(features)]
+    if len(holdout) == 0:
+        problems.append("holdout window is empty")
+    elif len(train) and train["purchase_date"].max() >= holdout["purchase_date"].min():
+        problems.append("train and holdout periods overlap")
+    problems += quality_failures(train)
+    drift = None
+    if len(holdout):
+        drift = drift_report(train if reference is None else reference, holdout)
+    return {"problems": problems, "drift": drift}
+
+
 def main():
     df = load_labeled()
     train, valid, test = split(df)

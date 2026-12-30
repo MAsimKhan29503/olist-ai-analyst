@@ -96,3 +96,12 @@ def test_drift_report_flags_the_shifted_feature_and_label():
     report, shift = dc.drift_report(make_df(seed=1), cur)
     assert report.set_index("feature").loc["promised_days", "status"] == "ALERT"
     assert shift > 0.5
+
+def test_window_check_flags_overlap():
+    a, b = make_df(seed=1, start="2017-06-01"), make_df(seed=2, start="2017-06-01")
+    assert any("overlap" in p for p in dc.run_checks_window(a, b)["problems"])
+
+
+def test_window_check_flags_an_empty_holdout():
+    result = dc.run_checks_window(make_df(seed=1), make_df(seed=2).head(0))
+    assert any("empty" in p for p in result["problems"])
