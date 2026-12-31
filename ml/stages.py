@@ -6,6 +6,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "app"))
 
 import mlflow
 import pandas as pd
+from promotion import TRAIN_START, bootstrap_gain, comparison_problems, gate_decision, windows
 from mlflow import MlflowClient
 
 from data_checks import run_checks_window
@@ -87,10 +88,14 @@ def train_stage(as_of, dry_run=False):
 
     challenger = logistic_model().fit(train[FEATURES], train[TARGET])
     champion_model = mlflow.sklearn.load_model(f"models:/{MODEL_NAME}/{champion.version}")
+
     y = holdout[TARGET]
-    champ = {k: float(v) for k, v in evaluate(y, champion_model.predict_proba(holdout[FEATURES])[:, 1]).items()}
-    chall = {k: float(v) for k, v in evaluate(y, challenger.predict_proba(holdout[FEATURES])[:, 1]).items()}
-    decision = gate_decision(champ, chall, checks_ok=True)
+    champ_scores = champion_model.predict_proba(holdout[FEATURES])[:, 1]
+    chall_scores = challenger.predict_proba(holdout[FEATURES])[:, 1]
+    champ = {k: float(v) for k, v in evaluate(y, champ_scores).items()}
+    chall = {k: float(v) for k, v in evaluate(y, chall_scores).items()}
+    gain_ci = bootstrap_gain(y, champ_scores, chall_scores)
+    decision = gate_decision(champ, chall, checks_ok=True, gain_ci=gain_ci)
 
     with mlflow.start_run(run_name=f"retrain as_of={as_of}" + (" (dry run)" if dry_run else "")) as run:
         mlflow.log_params({
@@ -107,6 +112,8 @@ def train_stage(as_of, dry_run=False):
             mlflow.log_metric(f"challenger_{key}", value)
         mlflow.log_metric("recall_gain", decision["recall_gain"])
         mlflow.log_metric("roc_auc_change", decision["auc_change"])
+        mlflow.log_metric("recall_gain_ci_low", gain_ci[0])
+        mlflow.log_metric("recall_gain_ci_high", gain_ci[1])
         mlflow.log_dict({"late_rate_shift": check["late_rate_shift"], "features": check["drift"]}, "drift.json")
         mlflow.log_dict(decision, "gate_decision.json")
         info = None

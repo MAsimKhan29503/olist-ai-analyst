@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 
 TRAIN_START = pd.Timestamp("2017-01-01")
 MIN_RECALL_GAIN = 0.01
@@ -22,8 +23,26 @@ def comparison_problems(champion_train_end, holdout_start):
     return []
 
 
-def gate_decision(champion, challenger, checks_ok=True,
-                  min_gain=MIN_RECALL_GAIN, max_auc_drop=MAX_AUC_DROP):
+def recall_at_top(y, score, share=0.10):
+    y, score = np.asarray(y), np.asarray(score)
+    top = int(len(y) * share)
+    idx = np.argsort(-score)[:top]
+    return float(y[idx].sum() / y.sum()) if y.sum() else 0.0
+
+
+def bootstrap_gain(y, champion_scores, challenger_scores, n=1000, seed=42, share=0.10):
+    rng = np.random.default_rng(seed)
+    y = np.asarray(y)
+    a, b = np.asarray(champion_scores), np.asarray(challenger_scores)
+    gains = np.empty(n)
+    for i in range(n):
+        idx = rng.integers(0, len(y), len(y))
+        gains[i] = recall_at_top(y[idx], b[idx], share) - recall_at_top(y[idx], a[idx], share)
+    return float(np.percentile(gains, 2.5)), float(np.percentile(gains, 97.5))
+
+
+def gate_decision(champion, challenger, checks_ok=True, min_gain=MIN_RECALL_GAIN,
+                  max_auc_drop=MAX_AUC_DROP, gain_ci=None):
     gain = challenger["recall_top10"] - champion["recall_top10"]
     auc_change = challenger["roc_auc"] - champion["roc_auc"]
     reasons = []
@@ -33,6 +52,12 @@ def gate_decision(champion, challenger, checks_ok=True,
         reasons.append(f"top-10% recall gain {gain:+.3f} is below the required {min_gain:+.3f}")
     if auc_change < -max_auc_drop - 1e-9:
         reasons.append(f"ROC-AUC fell by {-auc_change:.3f}, more than the allowed {max_auc_drop:.3f}")
-    promote = not reasons
-    return {"promote": promote, "recall_gain": gain, "auc_change": auc_change,
-            "reasons": reasons or [f"gate passed: recall gain {gain:+.3f}, ROC-AUC change {auc_change:+.3f}"]}
+    if gain_ci is not None and gain_ci[0] <= 0:
+        reasons.append(f"the gain is not statistically clear: its 95% interval is "
+                       f"[{gain_ci[0]:+.3f}, {gain_ci[1]:+.3f}] and includes zero")
+    summary = f"gate passed: recall gain {gain:+.3f}, ROC-AUC change {auc_change:+.3f}"
+    if gain_ci is not None:
+        summary += f", 95% interval for the gain [{gain_ci[0]:+.3f}, {gain_ci[1]:+.3f}]"
+    return {"promote": not reasons, "recall_gain": gain, "auc_change": auc_change,
+            "gain_ci": list(gain_ci) if gain_ci is not None else None,
+            "reasons": reasons or [summary]}
