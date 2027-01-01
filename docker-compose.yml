@@ -26,6 +26,7 @@ services:
       --backend-store-uri sqlite:////mlflow/data/mlflow.db
       --artifacts-destination /mlflow/data/artifacts
       --serve-artifacts
+      --allowed-hosts "mlflow:5000,localhost:*,127.0.0.1:*"
     ports:
       - "${MLFLOW_PORT:-5050}:5000"
     volumes:
@@ -36,6 +37,39 @@ services:
       timeout: 5s
       retries: 10
 
+  airflow:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+    image: olist-ai-airflow:3.4.1
+    container_name: olist_ai_airflow
+    restart: unless-stopped
+    command: standalone
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/airflow/dags
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    ports:
+      - "127.0.0.1:${AIRFLOW_PORT:-8088}:8080"
+    volumes:
+      - airflowhome:/opt/airflow
+      - ./airflow:/opt/project/airflow:ro
+      - ./ml:/opt/project/ml:ro
+      - ./app:/opt/project/app:ro
+      - ./runs:/opt/project/runs
+
 volumes:
   pgdata:
   mlflowdata:
+  airflowhome:
